@@ -3,16 +3,23 @@
 
 import numpy as np
 
-class Underbrink():
+from .array import ArrayBase
+
+class Underbrink(ArrayBase):
                  
     def __init__(self,
              Na=8, Nm=8, v=5*np.pi/16, r0=0.1, rmax=0.5,
              array_center=[0,0],z=1.0,center_mic=True):
         """ Planar Underbrink array
         
-        As defined in Zibber 2013
+        As defined in:
+            
+            Prime, Z., & Doolan, C. (2013). A comparison of popular 
+            beamforming arrays. Proceedings of ACOUSTICS 2013
+            17–20 Nov, 2013, Victor Harbor, Australia
         
-        Default values return an array with 65 microphones
+        Default values return an array with 65 microphones centered
+        at [x,y,z] = [0.0, 0.0, 1.0].
         
         ARGUMENTS
         ----------
@@ -66,11 +73,3 @@ class Underbrink():
     def __len__(self):
         return self.number_microphones
     
-    def plot(self):
-        import matplotlib.pyplot as plt
-        ax = plt.gca()
-        ax.plot(
-            self.coordinates[:,0], self.coordinates[:,1],
-            marker='.',linestyle='',color='b',
-            markerfacecolor='none',
-            )
