@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+
+Example of how to use the library to calculate a beamforming map for
+synthetic signal
+
+"""
+import sys
+
+import numpy as np
+
+sys.path.append('./../')
+import beamlib
+
+if __name__ == '__main__':
+    
+    # Defining the microphone array
+    # Underbrink with 65 microphones, placed at 1.2 meters from the
+    # focal plan
+    array = beamlib.arrays.Underbrink(
+        Na=8, Nm=8, v=5*np.pi/16, r0=0.1, rmax=0.5,
+        array_center=[0,0], z=1.2, center_mic=True,
+        )
+    
+    # Defining the the scanning grid
+    # Uniform square mesh, from -0.5 to 0.5 with 15 points on each side
+    grid = beamlib.scan.Uniform(
+        n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0)
+    
+    # Creating synthetic sound
+    sources = beamlib.signal.TonalMonopole(
+        array,
+        [[0.0,0.0,0.0]],
+        frequencies=2000,
+        )
+    pressure = sources.signal
+    # calculate the cross-spectral matrix
+    CSM = np.matmul(pressure,pressure.conj().T)
+    
+    # Selecting the beamforming technique to be used
+    # the necessary vectors (such as the steering vetors) are calculated on
+    # instancing, so its is not necessary to recalculate when considering
+    # different signals associated with the same microphone array and
+    # scan points
+    method = beamlib.imaging.ConventionalBF(
+        array=array,grid=grid,frequency=2000)
+    # performing the beamforming calculation
+    beamforming_map = method.solve(CSM)
+    
+    # plotting the result
+    fig, ax, mappable = beamlib.visualize.surface.plot_grid(
+        grid.x,grid.y,method.level)
+    # plotting the array of microphones
+    array.plot()
+    # defining the colomap/colorbar limits
+    mappable.set_clim([-15,0])
+    
