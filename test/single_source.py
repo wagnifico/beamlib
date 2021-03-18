@@ -6,6 +6,7 @@ Example of how to use the library to calculate a beamforming map for
 synthetic signal
 
 """
+
 import sys
 
 import numpy as np
