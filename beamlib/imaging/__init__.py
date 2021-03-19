@@ -5,3 +5,4 @@
 from .beamformer import BeamformerBase
 
 from .ConventionalBF import ConventionalBF
+from .DAMAS import DAMAS

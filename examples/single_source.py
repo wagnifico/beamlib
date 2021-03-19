@@ -45,9 +45,15 @@ if __name__ == '__main__':
     # different signals associated with the same microphone array and
     # scan points
     method = beamlib.imaging.ConventionalBF(
-        array=array,grid=grid,frequency=2000)
+         array=array,grid=grid,frequency=2000)
     # performing the beamforming calculation
     beamforming_map = method.solve(CSM)
+    
+    # DAMAS
+    method = beamlib.imaging.DAMAS(
+         array=array,grid=grid,frequency=2000)
+    # performing the beamforming calculation
+    beamforming_map = method.solve(CSM,algo='NNLS')
     
     # plotting the result
     fig, ax, mappable = beamlib.visualize.surface.plot_grid(
