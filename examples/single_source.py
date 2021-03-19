@@ -41,12 +41,12 @@ if __name__ == '__main__':
     sound.calc_CSM()
     
     # uncoherent source
-    sources = beamlib.signal.UncoherentMonopole(
+    sound = beamlib.signal.UncoherentMonopole(
         array,
         [[0.0,0.0,0.0]],
         )
     # calculate cross-spectral matrix (CSM)
-    sources.calc_CSM(nfft=512,frequency=2000)
+    sound.calc_CSM(nfft=512,frequency=2000)
     
     
     # Selecting the beamforming technique to be used
