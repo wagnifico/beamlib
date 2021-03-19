@@ -30,7 +30,6 @@ if __name__ == '__main__':
         n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0)
     
     # Creating synthetic sound for a source at [0,0,0]
-    # CSM matrix is calculated at the time the sources are instanciated
     
     # sinusoidal source
     sound = beamlib.signal.TonalMonopole(
@@ -38,6 +37,7 @@ if __name__ == '__main__':
         [[0.0,0.0,0.0]],
         frequencies=2000,
         )
+    # calculate cross-spectral matrix (CSM)
     sound.calc_CSM()
     
     # uncoherent source
@@ -45,6 +45,7 @@ if __name__ == '__main__':
         array,
         [[0.0,0.0,0.0]],
         )
+    # calculate cross-spectral matrix (CSM)
     sources.calc_CSM(nfft=512,frequency=2000)
     
     
@@ -53,6 +54,8 @@ if __name__ == '__main__':
     # instancing, so its is not necessary to recalculate when considering
     # different signals associated with the same microphone array and
     # scan points
+    
+    # Conventional beamforming
     method = beamlib.imaging.ConventionalBF(
          array=array,grid=grid,frequency=2000)
     # performing the beamforming calculation
