@@ -28,7 +28,7 @@ class DAMAS(BeamformerBase):
     def set_parameters(self):
         self.name = 'DAMAS'
     
-    def solve(self,CSM,algo='Gauss',it_max=100,relax=1.0,
+    def solve(self,CSM,algo='NNLS',it_max=100,relax=1.0,
               remove_auto=True,verbose=True):
         """ DAMAS deconvolution method
         
