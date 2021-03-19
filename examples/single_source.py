@@ -3,7 +3,7 @@
 """
 
 Example of how to use the library to calculate a beamforming map for
-synthetic signal
+a synthetic signal with coherent monopoles as sources
 
 """
 
@@ -17,8 +17,8 @@ import beamlib
 if __name__ == '__main__':
     
     # Defining the microphone array
-    # Underbrink with 65 microphones, placed at 1.2 meters from the
-    # focal plan
+    # Underbrink with 65 microphones, placed at 1.2 meters from
+    # the focal plan
     array = beamlib.arrays.Underbrink(
         Na=8, Nm=8, v=5*np.pi/16, r0=0.1, rmax=0.5,
         array_center=[0,0], z=1.2, center_mic=True,
@@ -29,7 +29,7 @@ if __name__ == '__main__':
     grid = beamlib.scan.Uniform(
         n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0)
     
-    # Creating synthetic sound
+    # Creating synthetic sound for a source at [0,0,0]
     sources = beamlib.signal.TonalMonopole(
         array,
         [[0.0,0.0,0.0]],
