@@ -13,8 +13,32 @@ import numpy as np
 
 class BeamformerBase():
     
-    def __init__(self):
-        pass
+    def __init__(self,array,grid,frequency,c0=343):
+        """
+        
+        ARGUMENTS
+        ----------
+        
+            array: array class instance contaning the coordinates of
+                   the microphones
+            grid: grid class instance containing the coordinates of the
+                  scan points
+            frequency: frequency where the analysis is performed
+            c0: speed of sound in m/s. Optional, default is 343 m/s
+        
+        RETURNS
+        ----------
+        
+            ##none##
+        
+        """
+        
+        self.number_microphones = len(array)
+        self.number_scan_points = len(grid)
+        
+        # calculating the steering vectors
+        self.steering, self.weighted = self.calc_steering(
+            grid.coordinates,array.coordinates,frequency,c0=c0)
     
     
     def plot(self):
