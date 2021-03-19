@@ -15,12 +15,18 @@ As defined in:
         
 """
 
+
 import numpy as np
 import scipy.optimize
 
 from .beamformer import BeamformerBase
+from .beamformer import vector_prod, calculate_level
+
 
 class DAMAS(BeamformerBase):
+    
+    def set_parameters(self):
+        self.name = 'DAMAS'
     
     def solve(self,CSM,algo='Gauss',it_max=100,relax=1.0,
               remove_auto=True,verbose=True):
@@ -68,10 +74,7 @@ class DAMAS(BeamformerBase):
         Y = np.zeros((self.number_scan_points,1), dtype=np.complex128)
         # original 'dirty' beamforming map
         for n in range(self.number_scan_points):
-            Y[n,] = np.matmul(
-                np.matmul(self.weighted[:,n].conj().T,CSM),
-                    self.weighted[:,n],
-                )
+            Y[n,] = vector_prod(self.weighted[:,n],CSM)
         
         # 'noise source' at grid point n with levels defined at array, Qn*Qn
         self.A = np.zeros((self.number_scan_points,1), dtype=np.complex128)
@@ -84,9 +87,10 @@ class DAMAS(BeamformerBase):
         else:
             raise RuntimeError(f'{algo} solver not implemented')
         
+        if verbose: print('\nDone\n')
         
         A_real = np.real(self.A)
-        self.level = 10*np.log10(A_real/np.nanmax(A_real))
+        self.level = calculate_level(A_real)
         
         return self.A
     

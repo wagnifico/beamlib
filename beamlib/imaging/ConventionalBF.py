@@ -6,11 +6,17 @@ Conventional beamforming implementation
 
 """
 
+
 import numpy as np
 
 from .beamformer import BeamformerBase
+from .beamformer import vector_prod, calculate_level
+
 
 class ConventionalBF(BeamformerBase):
+    
+    def set_parameters(self):
+        self.name = 'ConventionalBF'
     
     def solve(self,CSM):
         """ Calculating the least-squares solution for the delay-and-sum
@@ -38,12 +44,9 @@ class ConventionalBF(BeamformerBase):
         self.A = np.zeros((self.number_scan_points,1), dtype=np.complex128)
         
         for n in range(self.number_scan_points):
-            self.A[n,] = np.matmul(
-                np.matmul(self.weighted[:,n].conj().T,CSM),
-                    self.weighted[:,n],
-                )
+            self.A[n,] = vector_prod(self.weighted[:,n],CSM)
         
         A_real = np.real(self.A)
-        self.level = 10*np.log10(A_real/np.nanmax(A_real))
+        self.level = calculate_level(A_real)
         
         return self.A

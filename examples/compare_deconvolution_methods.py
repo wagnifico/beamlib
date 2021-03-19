@@ -38,7 +38,6 @@ if __name__ == '__main__':
                [ grid.x[-2],  grid.y[2],  .0],
                [ grid.x[-1],  grid.y[1],  .0]]
     
-    
     # uncoherent sources of constant amplitude
     sound = beamlib.signal.UncoherentMonopole(
         array,sources,amplitudes=1.0,
@@ -46,15 +45,9 @@ if __name__ == '__main__':
     # calculate cross-spectral matrix (CSM)
     sound.calc_CSM(nfft=512,frequency=2000)
     
-    
-    # Selecting the beamforming technique to be used
-    # the necessary vectors (such as the steering vetors) are calculated on
-    # instancing, so its is not necessary to recalculate when considering
-    # different signals associated with the same microphone array and
-    # scan points
-    
     method_args = dict(array=array,grid=grid,frequency=2000)
     
+    # loop for several deconvolutio techniques
     for method in [
             beamlib.imaging.ConventionalBF(**method_args),
             beamlib.imaging.DAMAS(**method_args),
@@ -70,9 +63,11 @@ if __name__ == '__main__':
         cbar = beamlib.visualize.surface.add_colorbar(
             fig, mappable, label=r'$\Delta$ source power, dB')
         
-        # plotting the array of microphones
+        # plotting the array of microphones and the sources positions
         array.plot()
         sound.plot()
         # defining the colomap/colorbar limits
         mappable.set_clim([-15,0])
+        
+        ax.set_title(method.name, size=7)
     

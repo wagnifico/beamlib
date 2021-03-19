@@ -36,6 +36,8 @@ class BeamformerBase():
         self.number_microphones = len(array)
         self.number_scan_points = len(grid)
         
+        self.set_parameters()
+        
         # calculating the steering vectors
         self.steering, self.weighted = self.calc_steering(
             grid.coordinates,array.coordinates,frequency,c0=c0)
@@ -145,15 +147,24 @@ class BeamformerBase():
         self.PSF = A
         
         return A
-    
-    
-    
+
+
 def vector_prod(x,A):
-    """ function to calcalte x* dot A dot x """
+    """ Function to calcalte x* dot A dot x """
     return np.matmul(np.matmul(x.conj().T, A),x)
+
+
+def calculate_level(A):
+    """ Function to relative level in decibels
     
+    Replace null and negatives values by a small number
+    to remove ilegal mathematical operations
     
-    
+    """
+    A[A <= 0] = 1e-200
+    return 10*np.log10(A/np.nanmax(A))
+
+
 def Green_free_field(r,f,c0=343):
     """ Free field Green function for a monopole, isotropic propagation
     

@@ -14,12 +14,17 @@ As defined in:
         
 """
 
+
 import numpy as np
 
 from .beamformer import BeamformerBase
-from .beamformer import vector_prod
+from .beamformer import vector_prod, calculate_level
+
 
 class CLEAN_PSF(BeamformerBase):
+    
+    def set_parameters(self):
+        self.name = 'CLEAN-PSF'
     
     def solve(self,CSM,it_max=2000,relax=0.9,convergence=1e-10,
               remove_auto=True,verbose=True):
@@ -39,7 +44,7 @@ class CLEAN_PSF(BeamformerBase):
                     Gauss-Seidel algorithm. Optional, default is 100
             relax: relaxation factor, only considered in the
                    Gauss-Seidel algorithm. Optional, default is 1.0
-            convergence: convergence ???
+            convergence: convergence criteria for stopping the loop
             remove_auto: boolean indicating if diagonal removal is performed.
                          Optional, default is True
             verbose: print on terminal the convergence of the iterative
@@ -68,7 +73,7 @@ class CLEAN_PSF(BeamformerBase):
             
             if verbose and it % 10 == 0:
                 # displaying the header
-                print('{:>5} {:>4} {:>12}'.format('i','eta_max','delta |D|'))
+                print('{:>5} {:>8} {:>12}'.format('i','eta_max','delta |D|'))
             
             # calculate "dirty" map from degraded CSM
             dirty = clean.copy()*0.0
@@ -98,14 +103,17 @@ class CLEAN_PSF(BeamformerBase):
             sum_D0 = np.sum( np.abs(D) )
             delta_sum_D = sum_D - sum_D0
             if verbose:
-                print(f'{it:5d} {j_max:4d} {delta_sum_D:12.4e}')
+                print(f'{it:5d} {j_max:8d} {delta_sum_D:12.4e}')
             if delta_sum_D < convergence:
                 break
             
             sum_D = sum_D0
-            
+        
         self.A = clean + dirty
+        
+        if verbose: print('\nDone\n')
+        
         A_real = np.real(self.A)
-        self.level = 10*np.log10(A_real/np.nanmax(A_real))
+        self.level = calculate_level(A_real)
         
         return self.A
