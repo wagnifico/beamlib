@@ -3,7 +3,8 @@
 """
 
 
-Base class defining methods shared by all the beamforming solvers
+Base classes and functions defining procedures shared by all the
+beamforming solvers
 
 
 """
@@ -11,16 +12,14 @@ Base class defining methods shared by all the beamforming solvers
 import numpy as np
 
 class BeamformerBase():
-                 
+    
     def __init__(self):
         pass
     
     
     def plot(self):
-        
-        # source autopower
-        self.A 
-        return self.A
+        # to implement
+        pass
     
     
     def calc_steering(self,scan_coords,mic_coords,frequency,c0=343):
@@ -72,7 +71,65 @@ class BeamformerBase():
             w[:,n] = e[:,n]/np.sqrt(sum_steering)
         
         return e, w
+    
+    
+    def calc_PSF(self,remove_auto=True):
+        """ Calculating the propagation matrix
         
+        The propagation matrix has the reciprocal influence of beamforming
+        characteristics between grid points. Each column is the
+        point-spread function (PSF) at each of the grid points.
+        
+        As defined in:
+            
+            Brooks, T. F., & Humphreys, W. M. (2006). A deconvolution
+            approach for the mapping of acoustic sources (DAMAS) determined
+            from phased microphone arrays. Journal of Sound and Vibration,
+            294(4-5), 856-879.
+            https://doi.org/10.1016/j.jsv.2005.12.046
+        
+        
+        Must be called after the steering vectors have been calculated
+        
+        ARGUMENTS
+        ----------
+        
+            remove_auto: boolean indicating the use of diagonal removal
+        
+        RETURNS
+        ----------
+        
+            A: the propagation matrix, format [N,N]
+        
+        """
+        
+        if not hasattr(self,'steering'):
+            raise 'Steering vector must be available'
+        
+        A = np.zeros((self.number_scan_points,self.number_scan_points,),
+                     dtype=np.complex128)
+        for n_ in range(self.number_scan_points):
+            inv_steer = 1/np.expand_dims(self.steering[:,n_], 1)
+            bracketed_term = inv_steer.conj()*inv_steer.T
+            if remove_auto: np.fill_diagonal(bracketed_term,0.0)
+            for n in range(self.number_scan_points):
+                A[n,n_] = vector_prod(self.steering[:,n],bracketed_term)
+        
+        if remove_auto:
+            A /= self.number_microphones**2 -self.number_microphones
+        
+        self.PSF = A
+        
+        return A
+    
+    
+    
+def vector_prod(x,A):
+    """ function to calcalte x* dot A dot x """
+    return np.matmul(np.matmul(x.conj().T, A),x)
+    
+    
+    
 def Green_free_field(r,f,c0=343):
     """ Free field Green function for a monopole, isotropic propagation
     
@@ -89,5 +146,4 @@ def Green_free_field(r,f,c0=343):
         Green function result
     
     """
-    
     return np.exp(-1j*2*np.pi*f*r/c0)/(4*np.pi*r)
