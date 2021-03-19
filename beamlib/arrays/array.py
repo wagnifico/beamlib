@@ -13,6 +13,13 @@ class ArrayBase():
     def __init__(self):
         pass
     
+    
+    def __call__(self):
+        return self.coordinates, self.number_microphones
+    
+    def __len__(self):
+        return self.number_microphones
+    
     def plot(self,ax=None):
         """ Function for plotting the array of microphones """
         if ax is None: ax = plt.gca()

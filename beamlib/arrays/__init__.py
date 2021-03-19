@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-from .Underbrink import Underbrink as Underbrink
+from .Archimedean import Archimedean
+from .Arcondoulis import Arcondoulis
+from .Dougherty import Dougherty
+from .Underbrink import Underbrink
+from .Uniform import Uniform

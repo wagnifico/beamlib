@@ -67,9 +67,3 @@ class Underbrink(ArrayBase):
         self.name = 'underbrink'
         self.coordinates = microphones
     
-    def __call__(self):
-        return self.coordinates, self.number_microphones
-    
-    def __len__(self):
-        return self.number_microphones
-    
