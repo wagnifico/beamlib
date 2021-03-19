@@ -101,11 +101,10 @@ def gauss_seidel(Y,B,it_max,relax,verbose):
     if verbose: print('Iterative solution of the linear problem')
     while it < it_max:
         
-        if verbose:
-            if it % 10 == 0:
-                # header
-                print('{:>4} {:>12} {:>12} {:>12} {:>12}'.format(
-                    'i','min X','max X','mean X','diff'))
+        if verbose and it % 10 == 0:
+            # header
+            print('{:>4} {:>12} {:>12} {:>12} {:>12}'.format(
+                'i','min X','max X','mean X','diff'))
         
         X0 = X.copy()
         for n in range(N):
