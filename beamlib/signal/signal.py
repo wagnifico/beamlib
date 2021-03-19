@@ -9,11 +9,30 @@ Base functions and classes used by the signal generation scripts
 import numpy as np
 import scipy.signal
 
+import matplotlib.pyplot as plt
+
 class SignalBase():
     
     def __init__(self,array,sources,amplitudes=1.0,c0=343,**kwargs):
-        """
+        """ Initiaing and calling the signal generation methods
+        
+        ARGUMENTS
+        ----------
+        
+            array: Array class containing the position of the microphones
+            sources: list of tuples with the position of the sources in
+                     meter in form [x,y,z]
+            amplitudes: list with the amplitudes of each source. If 
+                        single value, all sources will be given the same
+                        amplitude. Default is 1.0.
             c0: sound speed in m/s. Optional, default is 343 m/s.
+            **kwargs: arguments passed to each specific class
+        
+        RETURNS
+        ----------
+        
+            ##none##
+        
         """
         
         self.coordinates = np.array(sources)
@@ -33,24 +52,25 @@ class SignalBase():
     def calc_CSM(self,frequency=None,nfft=None):
         """ Calculate the cross-spectral matrix (CSM)
         
-            It considers the attribute `domain` to performe the calculation
-            considering a signal that is already in the spectral domain
-            (freq) or in the time domain (time).
-            
-            
-            ARGUMENTS
-            ----------
-            
-                frequency: selected frequency for the calculation of the
-                           CSM. If not directly present in the list of
-                           calculated frequencies, closest value is selected
-                nfft: number of points used in the  cross power spectra.
-                      Only used for time signals.
-            
-            RETURNS
-            ----------
-            
-                the CSM
+        It considers the attribute `domain` to performe the calculation
+        considering a signal that is already in the spectral domain
+        (freq) or in the time domain (time).
+        
+        
+        ARGUMENTS
+        ----------
+        
+            frequency: selected frequency for the calculation of the
+                       CSM. If not directly present in the list of
+                       calculated frequencies, closest value is selected
+            nfft: number of points used in the  cross power spectra.
+                  Only used for time signals.
+        
+        RETURNS
+        ----------
+        
+            the CSM
+        
         """
         
         if self.domain == 'freq':
@@ -88,3 +108,18 @@ class SignalBase():
             print('Done.')
         
         return self.CSM
+    
+    
+    def plot(self,ax=None):
+        """ Function for plotting the sources positions. """
+        if ax is None: ax = plt.gca()
+        
+        microphones_artist = ax.plot(
+            self.coordinates[:,0], self.coordinates[:,1],
+            marker='x',linestyle='',color='g',
+            linewidth=1.5,
+            markerfacecolor='none',
+            )
+        
+        return microphones_artist
+    
