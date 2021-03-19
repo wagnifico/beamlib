@@ -2,59 +2,52 @@
 # -*- coding: utf-8 -*-
 """
 
-
-N sources of N frequencies.
-
-    sources: list of tuples with coordinates of the sources [x,y,z]
-    frequencies: single value or list indicating the frequency of each source
-    amplitudes: single value or list indicating the amplitude of each source.
-                Optional, 1.0 (all sources with unitary amplitude) as default
-    
+Generates microphone signal in the spectral domain for N monopole sources
+with sinusoidal shapes with no noise.
 
 """
 
 import numpy as np
 
-class TonalMonopole():
-                 
-    def __init__(self,array,sources,frequencies,amplitudes=1.0,c0=343):
+from .signal import SignalBase
+
+class TonalMonopole(SignalBase):
+    
+    def _generate(self,array,
+                  frequencies,amplitudes=1.0,):
+        """ Signal generation
+        
+        ARGUMENTS
+        ----------
+        
+            array: Array class containing the position of the microphones
+            frequencies: single value or list indicating the frequency
+                        of each source
+        
         """
         
-        ???
-        
-        """
-        
-        
-        sources = np.array(sources)
-        number_sources = sources.shape[0]
-        number_microphones = len(array)
-        
+        self.domain = 'freq'
         
         if type(frequencies) is not list or len(frequencies) == 1:
-            frequencies = [frequencies]*number_sources
-        if type(amplitudes) is not list or len(amplitudes) == 1:
-            amplitudes = [amplitudes]*number_sources
-        
+            frequencies = [frequencies]*self.number_sources
         
         # microphones spectral pressure
-        signal = np.zeros( (number_microphones,1), dtype=np.complex128 )
+        self.signal = np.zeros(
+            (self.number_microphones,1), dtype=np.complex128)
     
         # generating the sources signal (spectral)
         for source_index, (source, frequency, amplitude) in enumerate(
-                zip(sources,frequencies,amplitudes)):
+                zip(self.coordinates,frequencies,self.amplitudes)):
             for mic_index, microphone in enumerate(array.coordinates):
                 # distance from source to microphone
                 r = np.sqrt( np.sum( (source - microphone)**2 ) )
                 # time delay
-                delta_t = r/c0
+                delta_t = r/self.c0
                 # monopole source spectra
                 source_pressure = amplitude*np.exp(
                     -1j*2*np.pi*frequency*delta_t)/(4*np.pi*r)
                 
-                signal[mic_index,] += source_pressure
-            
-        self.signal = signal
-        self.coordinates = sources
+                self.signal[mic_index,] += source_pressure
     
     
     def __call__(self,):

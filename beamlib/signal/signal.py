@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+
+Base functions and classes used by the signal generation scripts
+
+"""
+
+import numpy as np
+import scipy.signal
+
+class SignalBase():
+    
+    def __init__(self,array,sources,amplitudes=1.0,c0=343,**kwargs):
+        """
+            c0: sound speed in m/s. Optional, default is 343 m/s.
+        """
+        
+        self.coordinates = np.array(sources)
+        self.number_sources = self.coordinates.shape[0]
+        self.number_microphones = len(array)
+        
+        if type(amplitudes) is not list or len(amplitudes) == 1:
+            amplitudes = [amplitudes]*self.number_sources
+        self.amplitudes = amplitudes
+        
+        self.c0 = c0
+        
+        # call the method for calculating the signals
+        self._generate(array,**kwargs)
+    
+    
+    def calc_CSM(self,frequency=None,nfft=None):
+        """ Calculate the cross-spectral matrix (CSM)
+        
+            It considers the attribute `domain` to performe the calculation
+            considering a signal that is already in the spectral domain
+            (freq) or in the time domain (time).
+            
+            
+            ARGUMENTS
+            ----------
+            
+                frequency: selected frequency for the calculation of the
+                           CSM. If not directly present in the list of
+                           calculated frequencies, closest value is selected
+                nfft: number of points used in the  cross power spectra.
+                      Only used for time signals.
+            
+            RETURNS
+            ----------
+            
+                the CSM
+        """
+        
+        if self.domain == 'freq':
+            # calculate the cross-spectral matrix
+            self.CSM = np.matmul(self.signal,self.signal.conj().T)
+        else:
+            # selecting the frequency of interest
+            freq_bins = np.fft.fftfreq(nfft)*self.sampling_frequency
+            index_freq = np.argmin(np.abs(frequency - freq_bins))
+            
+            # calculating the CSM
+            # TODO: this calculation takes a lot of time! one must optimize
+            #       and remove the loops
+            print('\nCalculating the CSM matrix from a time signal...')
+            self.CSM = np.zeros(
+                (self.number_microphones,self.number_microphones),
+                dtype=np.complex128)
+            
+            for mic_1 in range(self.number_microphones):
+                
+                if mic_1 % 10 == 0:
+                    print(f'\t microphone {mic_1}/{self.number_microphones-1}')
+                
+                for mic_2 in range(self.number_microphones):
+                    _, CSD = scipy.signal.csd(
+                        self.signal[mic_1,:], self.signal[mic_2,:],
+                        fs=1.0, window='hann', 
+                        noverlap=int(0.8*nfft),
+                        nperseg=nfft,
+                        return_onesided=True,
+                        scaling='spectrum',
+                        average='mean')
+                    # extracting only one frequency
+                    self.CSM[mic_1,mic_2] = CSD[index_freq]
+            print('Done.')
+        
+        return self.CSM

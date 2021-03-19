@@ -30,14 +30,23 @@ if __name__ == '__main__':
         n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0)
     
     # Creating synthetic sound for a source at [0,0,0]
-    sources = beamlib.signal.TonalMonopole(
+    # CSM matrix is calculated at the time the sources are instanciated
+    
+    # sinusoidal source
+    sound = beamlib.signal.TonalMonopole(
         array,
         [[0.0,0.0,0.0]],
         frequencies=2000,
         )
-    pressure = sources.signal
-    # calculate the cross-spectral matrix
-    CSM = np.matmul(pressure,pressure.conj().T)
+    sound.calc_CSM()
+    
+    # uncoherent source
+    sources = beamlib.signal.UncoherentMonopole(
+        array,
+        [[0.0,0.0,0.0]],
+        )
+    sources.calc_CSM(nfft=512,frequency=2000)
+    
     
     # Selecting the beamforming technique to be used
     # the necessary vectors (such as the steering vetors) are calculated on
@@ -47,17 +56,20 @@ if __name__ == '__main__':
     method = beamlib.imaging.ConventionalBF(
          array=array,grid=grid,frequency=2000)
     # performing the beamforming calculation
-    beamforming_map = method.solve(CSM)
+    beamforming_map = method.solve(sound.CSM)
     
     # DAMAS
-    method = beamlib.imaging.DAMAS(
-         array=array,grid=grid,frequency=2000)
-    # performing the beamforming calculation
-    beamforming_map = method.solve(CSM,algo='NNLS')
+    # method = beamlib.imaging.DAMAS(
+    #      array=array,grid=grid,frequency=2000)
+    # # performing the beamforming calculation
+    # beamforming_map = method.solve(sound.CSM,algo='NNLS')
     
     # plotting the result
     fig, ax, mappable = beamlib.visualize.surface.plot_grid(
         grid.x,grid.y,method.level)
+    cbar = beamlib.visualize.surface.add_colorbar(
+        fig, mappable, label=r'$\Delta$ source power, dB')
+    
     # plotting the array of microphones
     array.plot()
     # defining the colomap/colorbar limits
