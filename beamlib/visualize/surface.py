@@ -15,6 +15,7 @@ FIGURE_SIZE=(8/2.54,6/2.4)
 
 import numpy as np
 
+
 def plot_grid(x, y, Z):
     """ Plot array Z as a rectangular grid with no interpolation
     
@@ -26,19 +27,23 @@ def plot_grid(x, y, Z):
         Z: numpy array with the values to be ploted. Array format is either
            [nx, ny] or [nx*ny, 1]
     
+    RETURNS
+    ----------
+    
+        fig: matplotlib Figure object that contains the plot
+        ax: matplotlib Axis object that contains the plot
+        mappable: matplotlib AxesImage with the image plot
+    
     """
-    
-    
     nx, ny = len(x), len(y)
-    
     if Z.shape[0] == nx*ny:
         Z = Z.reshape(nx,ny)
     
     # complex cannot be plotted, so converting it to real
-    # TODO: add the possibility to make two plots (real and complex parts)
+    # TODO: add the possibility to make two plots (real and
+    #       complex parts as two distinct plots)
     if np.iscomplexobj(Z):
         Z = np.real(Z)
-    
     
     dx, dy = x[1]-x[0], y[1]-y[0]
     Lx, Ly = x[-1]-x[0], y[-1]-y[0]
@@ -46,7 +51,8 @@ def plot_grid(x, y, Z):
     x_grid_limits = np.arange(x[0]+dx/2,x[-1]-dx/2,step=dx)
     y_grid_limits = np.arange(x[0]+dy/2,y[-1]-dy/2,step=dy)
     
-    fig, ax = plt.subplots(figsize=FIGURE_SIZE,constrained_layout=True)
+    fig, ax = plt.subplots(
+        figsize=FIGURE_SIZE,constrained_layout=True)
     ax.set_aspect(Lx/Ly)
     
     mappable = ax.imshow(
@@ -60,9 +66,18 @@ def plot_grid(x, y, Z):
     
     ax.xaxis.set_minor_locator(FixedLocator(x_grid_limits))
     ax.yaxis.set_minor_locator(FixedLocator(y_grid_limits))
-    ax.grid(which='minor', color='gray', linestyle='-', linewidth=0.5)
+    ax.grid(which='minor',color='gray',linestyle='-',linewidth=0.5)
     
     ax.tick_params(axis='both', which='major', labelsize=6)
     ax.tick_params(axis='both', which='minor', size=0)
     
     return fig, ax, mappable
+
+
+def add_colorbar(fig,mappable,label=None):
+    """ Add colorbar to a figure for a given mappable """
+    cbar = fig.colorbar(mappable, shrink=0.8,)
+    cbar.ax.tick_params(labelsize=6)
+    if label is not None:
+        cbar.set_label(label, size=7)
+    return cbar
