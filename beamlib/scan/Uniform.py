@@ -35,10 +35,10 @@ class Uniform():
             [arr.reshape(self.N) for arr in (scan_X,scan_Y,scan_Z)]
             ).T
     
-    def __call__(self,CSM):
+    def __call__(self,):
         return self.coordinates
     
-    def __len__(self):
+    def __len__(self,):
         return self.N
     
     
