@@ -15,8 +15,7 @@ from .signal import SignalBase
 
 class UncoherentMonopole(SignalBase):
     
-    def _generate(self,array,
-                  sampling_frequency=51200,sampling_time=1.0,):
+    def _generate(self,sampling_frequency=51200,sampling_time=1.0,):
         """ Signal generation
         
         ARGUMENTS
@@ -49,7 +48,7 @@ class UncoherentMonopole(SignalBase):
             source_pressure = amplitude*np.random.normal(
                 size=number_samples + 1000)
             
-            for mic_index, microphone in enumerate(array.coordinates):
+            for mic_index, microphone in enumerate(self.array.coordinates):
                 r = np.sqrt(np.sum( (source - microphone)**2) )
                 # time delay
                 delta_t = r/self.c0

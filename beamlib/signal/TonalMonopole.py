@@ -13,8 +13,7 @@ from .signal import SignalBase
 
 class TonalMonopole(SignalBase):
     
-    def _generate(self,array,
-                  frequencies,amplitudes=1.0,):
+    def _generate(self,frequencies,amplitudes=1.0,):
         """ Signal generation
         
         ARGUMENTS
@@ -38,7 +37,7 @@ class TonalMonopole(SignalBase):
         # generating the sources signal (spectral)
         for source_index, (source, frequency, amplitude) in enumerate(
                 zip(self.coordinates,frequencies,self.amplitudes)):
-            for mic_index, microphone in enumerate(array.coordinates):
+            for mic_index, microphone in enumerate(self.array.coordinates):
                 # distance from source to microphone
                 r = np.sqrt( np.sum( (source - microphone)**2 ) )
                 # time delay

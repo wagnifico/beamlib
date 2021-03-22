@@ -37,7 +37,9 @@ class SignalBase():
         
         self.coordinates = np.array(sources)
         self.number_sources = self.coordinates.shape[0]
+        
         self.number_microphones = len(array)
+        self.array = array
         
         if type(amplitudes) is not list or len(amplitudes) == 1:
             amplitudes = [amplitudes]*self.number_sources
@@ -46,7 +48,7 @@ class SignalBase():
         self.c0 = c0
         
         # call the method for calculating the signals
-        self._generate(array,**kwargs)
+        self._generate(**kwargs)
     
     
     def calc_CSM(self,frequency=None,nfft=None):
@@ -108,6 +110,15 @@ class SignalBase():
             print('Done.')
         
         return self.CSM
+    
+    
+    def update(self,new_sources,**kwargs):
+        """ Recalculate signals for different sources. """
+        
+        self.coordinates = np.array(new_sources)
+        self.number_sources = self.coordinates.shape[0]
+        
+        self._generate(**kwargs)
     
     
     def plot(self,ax=None):
