@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 
 class SignalBase():
     
-    def __init__(self,array,sources,amplitudes=1.0,c0=343,**kwargs):
+    def __init__(self,array,sources,amplitudes=1.0,c0=343,rho0=1.225,**kwargs):
         """ Initiaing and calling the signal generation methods
         
         ARGUMENTS
@@ -26,6 +26,7 @@ class SignalBase():
                         single value, all sources will be given the same
                         amplitude. Default is 1.0.
             c0: sound speed in m/s. Optional, default is 343 m/s.
+            rho0: fluid density in kg/m3. Optional, default is 1.225 kg/m3.
             **kwargs: arguments passed to each specific class
         
         RETURNS
@@ -46,6 +47,7 @@ class SignalBase():
         self.amplitudes = amplitudes
         
         self.c0 = c0
+        self.rho0 = rho0
         
         # call the method for calculating the signals
         self._generate(**kwargs)

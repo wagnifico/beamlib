@@ -54,9 +54,11 @@ class UncoherentMonopole(SignalBase):
                 delta_t = r/self.c0
                 # number of samples that represent such time delay
                 delay_samples = int(delta_t/sampling_period)
-                # adding sources (no attenuarion, only time delay)
+                # adding sources (with attenuarion + time delay)
+                attenuation = 1/(4*np.pi*r)
+                
                 self.signal[mic_index,:] += source_pressure[
-                    delay_samples:(number_samples+delay_samples)]
+                    delay_samples:(number_samples+delay_samples)]*attenuation
         
         
     def __call__(self,):

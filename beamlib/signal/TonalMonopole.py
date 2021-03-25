@@ -40,11 +40,14 @@ class TonalMonopole(SignalBase):
             for mic_index, microphone in enumerate(self.array.coordinates):
                 # distance from source to microphone
                 r = np.sqrt( np.sum( (source - microphone)**2 ) )
-                # time delay
-                delta_t = r/self.c0
+                # angular frequency
+                omega = 2*np.pi*frequency
+                # wave number
+                k = omega/self.c0
+                # accounting for sound atenuation
+                q = amplitude*self.rho0*omega/(4*np.pi*r)
                 # monopole source spectra
-                source_pressure = amplitude*np.exp(
-                    -1j*2*np.pi*frequency*delta_t)/(4*np.pi*r)
+                source_pressure = q*np.exp(-1j*k*r)
                 
                 self.signal[mic_index,] += source_pressure
     
