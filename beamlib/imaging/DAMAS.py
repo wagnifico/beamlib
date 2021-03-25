@@ -45,8 +45,8 @@ class DAMAS(BeamformerBase):
             CSM: cross-spectral matrix, shape [M,M]
             algo: string indicating the algorithm used for solving the
                   linear system. Current options are:
-                    - `Gauss` - Gauss-Seidel (default)
-                    - `NNLS` - non-negative least squares solver
+                    - `Gauss` - Gauss-Seidel
+                    - `NNLS` - non-negative least squares solver (default)
             it_max: maximal number of iterations, only considered in the
                     Gauss-Seidel algorithm. Optional, default is 100
             relax: relaxation factor, only considered in the
@@ -88,6 +88,9 @@ class DAMAS(BeamformerBase):
             raise RuntimeError(f'{algo} solver not implemented')
         
         if verbose: print('\nDone\n')
+        
+        if remove_auto:
+            self.A /= self.number_microphones*(self.number_microphones - 1)
         
         A_real = np.real(self.A)
         self.level = calculate_level(A_real)

@@ -113,6 +113,9 @@ class CLEAN_PSF(BeamformerBase):
         
         if verbose: print('\nDone\n')
         
+        if remove_auto:
+            self.A /= self.number_microphones*(self.number_microphones - 1)
+        
         A_real = np.real(self.A)
         self.level = calculate_level(A_real)
         
