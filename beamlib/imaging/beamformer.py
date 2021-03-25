@@ -181,4 +181,9 @@ def Green_free_field(r,f,c0=343):
         Green function result
     
     """
-    return np.exp(-1j*2*np.pi*f*r/c0)/(4*np.pi*r)
+    # angular frequency
+    omega = 2*np.pi*f
+    # wave number
+    k = omega/c0
+    
+    return np.exp(-1j*k*r)/(4*np.pi*r)
