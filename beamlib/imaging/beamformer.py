@@ -13,7 +13,7 @@ import numpy as np
 
 class BeamformerBase():
     
-    def __init__(self,array,grid,frequency,c0=343):
+    def __init__(self,array,grid,frequency,c0=343,r0=None):
         """
         
         ARGUMENTS
@@ -25,6 +25,8 @@ class BeamformerBase():
                   scan points
             frequency: frequency where the analysis is performed
             c0: speed of sound in m/s. Optional, default is 343 m/s
+            r0: distance to the center of the array of microphone in meters.
+                See `calc_steering`
         
         RETURNS
         ----------
@@ -40,7 +42,7 @@ class BeamformerBase():
         
         # calculating the steering vectors
         self.steering, self.weighted = self.calc_steering(
-            grid.coordinates,array.coordinates,frequency,c0=c0)
+            grid.coordinates,array.coordinates,frequency,c0=c0,r0=r0)
     
     
     def plot(self):
@@ -48,7 +50,7 @@ class BeamformerBase():
         pass
     
     
-    def calc_steering(self,scan_coords,mic_coords,frequency,c0=343):
+    def calc_steering(self,scan_coords,mic_coords,frequency,c0=343,r0=None):
         """ Calculating the free-field steering vector at a given frequency
         
         ARGUMENTS
@@ -60,6 +62,10 @@ class BeamformerBase():
                     array with [x,y,z] coordinates in meters
             frequency: frequency to be analyzed in Hz
             c0: sound speed. Optional, default is 343 m/s
+            r0: distance to the center of the array of microphone in meters.
+                Optional, None as default. If given, the steering vector is
+                going to be normalized by the amplitude of the sterring
+                corresponding the input distance
         
         RETURNS
         ----------
@@ -76,10 +82,15 @@ class BeamformerBase():
         e = np.zeros( (M,N), dtype=np.complex128 )
         w = e.copy()
         
+        if r0 is not None:
+            norm_steer = 1/Green_free_field(r0,frequency,c0=c0)
+        else:
+            norm_steer = 1.0
+        
         for n, scan in enumerate(scan_coords):
             for m, microphone in enumerate(mic_coords):
                 r = np.sqrt( np.sum((microphone - scan)**2) )
-                e[m,n] = Green_free_field(r,frequency,c0=c0)
+                e[m,n] = Green_free_field(r,frequency,c0=c0)*norm_steer
         
             # weighted steering vector
             # proportional contribution of each steering vector regarding
