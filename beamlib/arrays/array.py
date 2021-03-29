@@ -40,6 +40,6 @@ class ArrayBase():
             f.write(header)
             for mic_index, coords in enumerate(self.coordinates):
                 f.write(f'\t<pos Name="Point\t{mic_index}" '
-                        f'x="{coords[0]:0.3f}" y="{coords[1]:0.3f}" z="{coords[2]:0.3f}"/>\n'
+                        f'x="{coords[0]:0.6f}" y="{coords[1]:0.6f}" z="{coords[2]:0.6f}"/>\n'
                         )
             f.write('</MicArray>')
