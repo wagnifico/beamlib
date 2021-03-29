@@ -16,7 +16,7 @@ FIGURE_SIZE=(8/2.54,6/2.4)
 import numpy as np
 
 
-def plot_grid(x, y, Z):
+def plot_grid(x, y, Z, ax=None):
     """ Plot array Z as a rectangular grid with no interpolation
     
     ARGUMENTS
@@ -26,6 +26,8 @@ def plot_grid(x, y, Z):
         y: grid discretization in y, `ny` values
         Z: numpy array with the values to be ploted. Array format is either
            [nx, ny] or [nx*ny, 1]
+        ax: axis where to plot the grid. Optional, if None a new figure and
+            axis will be created
     
     RETURNS
     ----------
@@ -51,8 +53,13 @@ def plot_grid(x, y, Z):
     x_grid_limits = np.arange(x[0]+dx/2,x[-1]-dx/2,step=dx)
     y_grid_limits = np.arange(x[0]+dy/2,y[-1]-dy/2,step=dy)
     
-    fig, ax = plt.subplots(
-        figsize=FIGURE_SIZE,constrained_layout=True)
+    if ax is None:
+        # creating a new axis
+        fig, ax = plt.subplots(
+            figsize=FIGURE_SIZE,constrained_layout=True)
+    else:
+        fig = plt.gcf
+        
     ax.set_aspect(Lx/Ly)
     
     mappable = ax.imshow(
