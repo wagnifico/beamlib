@@ -13,7 +13,8 @@ import matplotlib.pyplot as plt
 
 class SignalBase():
     
-    def __init__(self,array,sources,amplitudes=1.0,c0=343,rho0=1.225,**kwargs):
+    def __init__(self,array,sources,amplitudes=1.0,c0=343,rho0=1.225,
+                 data=None,**kwargs):
         """ Initiaing and calling the signal generation methods
         
         ARGUMENTS
@@ -27,6 +28,10 @@ class SignalBase():
                         amplitude. Default is 1.0.
             c0: sound speed in m/s. Optional, default is 343 m/s.
             rho0: fluid density in kg/m3. Optional, default is 1.225 kg/m3.
+            data: array with the sound generated. If defined, data is not 
+                  recalculated. This allows to create a dummy Signal class
+                  from recorded or previously generated signals.
+                  Optional is None (data is generated)
             **kwargs: arguments passed to each specific class
         
         RETURNS
@@ -50,7 +55,14 @@ class SignalBase():
         self.rho0 = rho0
         
         # call the method for calculating the signals
-        self._generate(**kwargs)
+        if data is None:
+            self._generate(**kwargs)
+        else:
+            self.signal = data
+            # use the kwargs variables to set the remaining attributes
+            # defined in the case of a default signal generation
+            for key, value in kwargs.items():
+                setattr(self,key,value)
     
     
     def calc_CSM(self,frequency=None,nfft=None):
@@ -101,8 +113,8 @@ class SignalBase():
                 for mic_2 in range(self.number_microphones):
                     _, CSD = scipy.signal.csd(
                         self.signal[mic_1,:], self.signal[mic_2,:],
-                        fs=1.0, window='hann', 
-                        noverlap=int(0.8*nfft),
+                        fs=self.sampling_frequency, window='hanning', 
+                        noverlap=int(0.9*nfft),
                         nperseg=nfft,
                         return_onesided=True,
                         scaling='spectrum',
