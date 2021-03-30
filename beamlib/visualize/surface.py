@@ -88,7 +88,7 @@ def add_colorbar(fig,mappable,ax=None,label=None):
     if ax is None:
         ax = plt.gca()
     
-    cbar = fig.colorbar(mappable, ax=ax, shrink=0.8,)
+    cbar = fig.colorbar(mappable, ax=ax, shrink=0.8, fraction=0.05)
     cbar.ax.tick_params(labelsize=6)
     if label is not None:
         cbar.set_label(label, size=7)
