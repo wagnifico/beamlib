@@ -86,7 +86,7 @@ def add_colorbar(fig,mappable,ax=None,label=None):
     
     # if axes is not given, selecting the latest one
     if ax is None:
-        ax = fig.get_axes()[-1]
+        ax = plt.gca()
     
     cbar = fig.colorbar(mappable, ax=ax, shrink=0.8,)
     cbar.ax.tick_params(labelsize=6)
