@@ -110,6 +110,39 @@ class BeamformerBase():
         return e, w
     
     
+    def replace_steering(self,new_e):
+        """ Replace the steering vector and recalculate weighted vector
+        
+        ARGUMENTS
+        ----------
+        
+            new_e: steering vectors, [M,N] array, each row corresponds to a
+                   microphone
+        
+        RETURNS
+        ----------
+        
+            ##none##
+        
+        """
+        w = new_e.copy()
+        
+        for n in range(new_e.shape[1]):
+            # considering all microphones for one scan point
+            g = np.expand_dims(new_e[:,n],1)
+            gg_vec = g.conj()*g
+            gg_array = gg_vec.T*gg_vec
+            # ignoring self influence (same microphone)
+            np.fill_diagonal(gg_array,0.0)
+            
+            sum_steering = np.sum(gg_array)
+            
+            w[:,n] = new_e[:,n]/np.sqrt(sum_steering)
+        
+        self.steering = new_e
+        self.weighted = w
+    
+    
     def calc_PSF(self,remove_auto=True):
         """ Calculating the propagation matrix
         
