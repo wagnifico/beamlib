@@ -112,8 +112,10 @@ class SignalBase():
                 
                 for mic_2 in range(self.number_microphones):
                     _, CSD = scipy.signal.csd(
-                        self.signal[mic_1,:], self.signal[mic_2,:],
-                        fs=self.sampling_frequency, window='hanning', 
+                        self.signal[mic_1,:],
+                        self.signal[mic_2,:],
+                        fs=self.sampling_frequency,
+                        window='hanning', 
                         noverlap=int(0.9*nfft),
                         nperseg=nfft,
                         return_onesided=True,
