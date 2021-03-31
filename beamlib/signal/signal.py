@@ -202,6 +202,11 @@ def _single_frequency_fft(
         x,frequency,sampling_frequency,nfft,overlap=0.5,window='hann'):
     """ Windowed Fourier transform of a signal at a single frequency
     
+    This code is inspired in scipy's implementation of the Welch algoritm
+    available at:
+        
+        https://github.com/scipy/scipy/blob/v1.6.1/scipy/signal/spectral.py#L291-L454
+    
     ARGUMENTS
     ----------
     
