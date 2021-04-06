@@ -29,7 +29,7 @@ class DAMAS(BeamformerBase):
         self.name = 'DAMAS'
     
     def solve(self,CSM,algo='NNLS',it_max=100,relax=1.0,
-              remove_auto=True,verbose=True):
+              remove_auto=True,verbose=False):
         """ DAMAS deconvolution method
         
         First calculates the convetional beamforming map and later apply
@@ -55,7 +55,7 @@ class DAMAS(BeamformerBase):
                          Optional, default is True
             verbose: print on terminal the convergence of the iterative
                      solution, only considered in the Gauss-Seidel algorithm.
-                     Optional, default is True
+                     Optional, default is False
         
         RETURNS
         ----------

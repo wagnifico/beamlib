@@ -27,7 +27,7 @@ class CLEAN_PSF(BeamformerBase):
         self.name = 'CLEAN-PSF'
     
     def solve(self,CSM,it_max=2000,relax=0.9,convergence=1e-10,
-              remove_auto=True,verbose=True):
+              remove_auto=True,verbose=False):
         """ CLEAN-PSF deconvolution method
         
         First calculates the convetional beamforming map and later replace
@@ -49,7 +49,7 @@ class CLEAN_PSF(BeamformerBase):
                          Optional, default is True
             verbose: print on terminal the convergence of the iterative
                      solution, only considered in the Gauss-Seidel algorithm.
-                     Optional, default is True
+                     Optional, default is False
         
         RETURNS
         ----------
