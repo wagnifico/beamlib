@@ -15,6 +15,7 @@ As defined in:
         
 """
 
+import warnings
 
 import numpy as np
 import scipy.optimize
@@ -83,7 +84,12 @@ class DAMAS(BeamformerBase):
             self.A = gauss_seidel(
                 Y=Y,B=self.PSF,it_max=it_max,relax=relax,verbose=verbose)
         elif algo == 'NNLS':
-            self.A, _ = scipy.optimize.nnls(self.PSF,Y[:,0])
+            with warnings.catch_warnings():
+                if not verbose:
+                    warnings.filterwarnings(
+                        action='ignore', category=np.ComplexWarning
+                        )
+                self.A, _ = scipy.optimize.nnls(self.PSF,Y[:,0])
         else:
             raise RuntimeError(f'{algo} solver not implemented')
         
