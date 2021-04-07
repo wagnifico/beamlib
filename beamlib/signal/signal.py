@@ -154,7 +154,8 @@ class SignalBase():
         microphones_artist = ax.plot(
             self.coordinates[:,0], self.coordinates[:,1],
             marker='x',linestyle='',color='g',
-            linewidth=1.5,
+            linewidth=0.5,
+            markersize=3.0,
             markerfacecolor='none',
             )
         
