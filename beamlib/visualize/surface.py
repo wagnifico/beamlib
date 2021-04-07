@@ -81,14 +81,18 @@ def plot_grid(x, y, Z, ax=None):
     return fig, ax, mappable
 
 
-def add_colorbar(fig,mappable,ax=None,label=None):
+def add_colorbar(fig,mappable,ax=None,label=None,**cbarargs):
     """ Add colorbar to a figure for a given mappable """
     
     # if axes is not given, selecting the latest one
-    if ax is None:
-        ax = plt.gca()
+    if ax is None: ax = plt.gca()
+
+    default_props = dict(shrink=0.8, fraction=0.05)
+    for key, value in default_props.items():
+        if key not in cbarargs:
+            cbarargs[key] = value
     
-    cbar = fig.colorbar(mappable, ax=ax, shrink=0.8, fraction=0.05)
+    cbar = fig.colorbar(mappable, ax=ax, **cbarargs)
     cbar.ax.tick_params(labelsize=6)
     if label is not None:
         cbar.set_label(label, size=7)

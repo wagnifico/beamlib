@@ -65,7 +65,7 @@ class SignalBase():
                 setattr(self,key,value)
     
     
-    def calc_CSM(self,frequency=None,nfft=None):
+    def calc_CSM(self,frequency=None,nfft=1024):
         """ Calculate the cross-spectral matrix (CSM)
         
         It considers the attribute `domain` to performe the calculation
@@ -138,12 +138,17 @@ class SignalBase():
         return self.CSM
     
     
-    def update(self,new_sources,**kwargs):
+    def update(self,new_sources,amplitudes=None,**kwargs):
         """ Recalculate signals for different sources. """
         
         self.coordinates = np.array(new_sources)
         self.number_sources = self.coordinates.shape[0]
-        
+
+        if amplitudes is None:
+            # if not defined, using same amplitude
+            amplitudes = [1.0]*self.number_sources
+        self.amplitudes = amplitudes
+
         self._generate(**kwargs)
     
     

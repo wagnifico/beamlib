@@ -15,6 +15,7 @@ As defined in:
         
 """
 
+import warnings
 
 import numpy as np
 import scipy.optimize
@@ -29,7 +30,7 @@ class DAMAS(BeamformerBase):
         self.name = 'DAMAS'
     
     def solve(self,CSM,algo='NNLS',it_max=100,relax=1.0,
-              remove_auto=True,verbose=True):
+              remove_auto=True,verbose=False):
         """ DAMAS deconvolution method
         
         First calculates the convetional beamforming map and later apply
@@ -55,7 +56,7 @@ class DAMAS(BeamformerBase):
                          Optional, default is True
             verbose: print on terminal the convergence of the iterative
                      solution, only considered in the Gauss-Seidel algorithm.
-                     Optional, default is True
+                     Optional, default is False
         
         RETURNS
         ----------
@@ -83,7 +84,12 @@ class DAMAS(BeamformerBase):
             self.A = gauss_seidel(
                 Y=Y,B=self.PSF,it_max=it_max,relax=relax,verbose=verbose)
         elif algo == 'NNLS':
-            self.A, _ = scipy.optimize.nnls(self.PSF,Y[:,0])
+            with warnings.catch_warnings():
+                if not verbose:
+                    warnings.filterwarnings(
+                        action='ignore', category=np.ComplexWarning
+                        )
+                self.A, _ = scipy.optimize.nnls(self.PSF,Y[:,0])
         else:
             raise RuntimeError(f'{algo} solver not implemented')
         
