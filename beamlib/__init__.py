@@ -5,7 +5,7 @@
 
 from .arrays import __init__
 
-from .scan import __init__
+from .grid import __init__
 
 from .imaging import __init__
 

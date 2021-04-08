@@ -3,9 +3,6 @@
 """
 Uniform rectangular grid
 
-
-
-
     n: number of discretization points
     x: tuple with the x-limits of the scanning grid
     y: tuple with the y-limits of the scanning grid
@@ -16,10 +13,13 @@ Uniform rectangular grid
 
 import numpy as np
 
-class Uniform():
+from .grid import GridBase
+
+class Uniform(GridBase):
                  
     def __init__(self,n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0):
         
+        self.name = 'Uniform'
         self.N = n*n
         
         # grid coordinates in x and y
@@ -35,10 +35,6 @@ class Uniform():
             [arr.reshape(self.N) for arr in (scan_X,scan_Y,scan_Z)]
             ).T
     
-    def __call__(self,):
-        return self.coordinates
-    
-    def __len__(self,):
-        return self.N
+
     
     
