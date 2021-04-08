@@ -48,4 +48,9 @@ class GridBase():
         for m, grid_point in enumerate(root):
             self.coordinates[m,:] = \
                 [grid_point.attrib[dim] for dim in ('x','y','z')]
+        
+        if self.name == 'Uniform':
+            self.x = np.unique(self.coordinates[:,0]).sorted()
+            self.y = np.unique(self.coordinates[:,1]).sorted()
+        
 
