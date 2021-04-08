@@ -45,8 +45,8 @@ class UncoherentMonopole(SignalBase):
             
             # generating source sound signal (extra points to account for
             # the delay to arrive in microphones)
-            source_pressure = amplitude*np.random.normal(
-                size=number_samples + 1000)
+            source_pressure = np.random.normal(
+                loc=0, scale=amplitude, size=number_samples + 1000)
             
             for mic_index, microphone in enumerate(self.array.coordinates):
                 r = np.sqrt(np.sum( (source - microphone)**2) )
