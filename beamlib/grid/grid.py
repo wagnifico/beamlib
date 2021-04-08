@@ -50,7 +50,7 @@ class GridBase():
                 [grid_point.attrib[dim] for dim in ('x','y','z')]
         
         if self.name == 'Uniform':
-            self.x = np.unique(self.coordinates[:,0]).sort()
-            self.y = np.unique(self.coordinates[:,1]).sort()
+            self.x = np.sort(np.unique(self.coordinates[:,0]))
+            self.y = np.sort(np.unique(self.coordinates[:,1]))
         
 
