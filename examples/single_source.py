@@ -26,7 +26,7 @@ if __name__ == '__main__':
     
     # Defining the the scanning grid
     # Uniform square mesh, from -0.5 to 0.5 with 15 points on each side
-    grid = beamlib.scan.Uniform(
+    grid = beamlib.grid.Uniform(
         n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0)
     
     # Creating synthetic sound for a source at [0,0,0]

@@ -27,7 +27,7 @@ if __name__ == '__main__':
     
     # Defining the the scanning grid
     # Uniform square mesh, from -0.5 to 0.5 with 15 points on each side
-    grid = beamlib.scan.Uniform(
+    grid = beamlib.grid.Uniform(
         n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0)
     
     # reproducing the source distribution as in Figure 12 of
