@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 
-from .beamformer import BeamformerBase
+from .beamformer import BeamformerBase, calculate_level
 
 from .ConventionalBF import ConventionalBF
 from .DAMAS import DAMAS
