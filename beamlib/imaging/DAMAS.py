@@ -82,14 +82,9 @@ class DAMAS(BeamformerBase):
         
         if algo == 'Gauss':
             self.A = gauss_seidel(
-                Y=Y,B=self.PSF,it_max=it_max,relax=relax,verbose=verbose)
+                y=np.abs(Y),B=self.PSF,it_max=it_max,relax=relax,verbose=verbose)
         elif algo == 'NNLS':
-            with warnings.catch_warnings():
-                if not verbose:
-                    warnings.filterwarnings(
-                        action='ignore', category=np.ComplexWarning
-                        )
-                self.A, _ = scipy.optimize.nnls(self.PSF,Y[:,0])
+            self.A, _ = scipy.optimize.nnls(self.PSF,np.abs(Y[:,0]))
         else:
             raise RuntimeError(f'{algo} solver not implemented')
         
@@ -104,10 +99,10 @@ class DAMAS(BeamformerBase):
         return self.A
     
     
-def gauss_seidel(Y,B,it_max,relax,verbose):
-    """ Gauss-Seidel iterative solution to solve Y = B X """
+def gauss_seidel(y,B,it_max,relax,verbose):
+    """ Gauss-Seidel iterative solution to solve y = B x """
     
-    X = Y.copy()*0.0
+    x = y.copy()*0.0
     N = B.shape[0]
     
     it = 1
@@ -118,24 +113,23 @@ def gauss_seidel(Y,B,it_max,relax,verbose):
             print('{:>4} {:>12} {:>12} {:>12} {:>12}'.format(
                 'i','min X','max X','mean X','diff'))
             
-        X0 = X.copy()
+        x0 = x.copy()
         for n in range(N):
-            solution = Y[n] - (
-                np.sum(B[n,0:n-1]*X[0:n-1]) + np.sum(B[n,n+1:]*X[n+1:])
+            solution = y[n] - (
+                np.sum(B[n,0:n-1]*x[0:n-1]) + np.sum(B[n,n+1:]*x[n+1:])
                 )
             # if source distribution is negative, set it to zero
-            X[n] = (1 - relax)*X[n] + relax*((solution > 0.0)*solution)
+            x[n] = (1 - relax)*x[n] + relax*(solution > 0.0)*solution
         
         if verbose:
                 print(
             '{:04d} {:12.4e} {:12.4e} {:12.4e} {:12.4e}'.format(
                 it,
-                *[np.abs(fun(X)) for fun in (np.min, np.max, np.mean)],
-                np.abs(np.sum((X - X0)**2)),
+                *[np.abs(fun(x)) for fun in (np.min, np.max, np.mean)],
+                np.abs(np.sum((x - x0)**2)),
                 )
             )
         
         it += 1
     
-    return X
-        
+    return x
