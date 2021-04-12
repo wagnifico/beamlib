@@ -84,7 +84,8 @@ class DAMAS(BeamformerBase):
             self.A = gauss_seidel(
                 y=np.abs(Y),B=self.PSF,it_max=it_max,relax=relax,verbose=verbose)
         elif algo == 'NNLS':
-            self.A, _ = scipy.optimize.nnls(self.PSF,np.abs(Y[:,0]))
+            self.A, rnorm = scipy.optimize.nnls(self.PSF,np.abs(Y[:,0]))
+            if verbose: print(f'NNLS residual: {rnorm:12.4e}')
         else:
             raise RuntimeError(f'{algo} solver not implemented')
         
@@ -102,7 +103,7 @@ class DAMAS(BeamformerBase):
 def gauss_seidel(y,B,it_max,relax,verbose):
     """ Gauss-Seidel iterative solution to solve y = B x """
     
-    x = y.copy()*0.0
+    x = y.copy().squeeze()*0.0 # initial guess
     N = B.shape[0]
     
     it = 1
@@ -111,12 +112,13 @@ def gauss_seidel(y,B,it_max,relax,verbose):
         if verbose and it % 10 == 0:
             # header
             print('{:>4} {:>12} {:>12} {:>12} {:>12}'.format(
-                'i','min X','max X','mean X','diff'))
-            
+                'i','min x','max x','mean x','diff'))
+        
         x0 = x.copy()
         for n in range(N):
             solution = y[n] - (
-                np.sum(B[n,0:n-1]*x[0:n-1]) + np.sum(B[n,n+1:]*x[n+1:])
+                np.sum(B[n,0:n-1].squeeze()*x[0:n-1]) +
+                np.sum(B[n,n+1:].squeeze()*x0[n+1:])
                 )
             # if source distribution is negative, set it to zero
             x[n] = (1 - relax)*x[n] + relax*(solution > 0.0)*solution
@@ -125,11 +127,11 @@ def gauss_seidel(y,B,it_max,relax,verbose):
                 print(
             '{:04d} {:12.4e} {:12.4e} {:12.4e} {:12.4e}'.format(
                 it,
-                *[np.abs(fun(x)) for fun in (np.min, np.max, np.mean)],
+                *[fun(x) for fun in (np.min, np.max, np.mean)],
                 np.abs(np.sum((x - x0)**2)),
                 )
             )
         
         it += 1
     
-    return x
+    return x.reshape(y.shape)

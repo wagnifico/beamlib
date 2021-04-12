@@ -21,7 +21,7 @@ if __name__ == '__main__':
     # Arcondoulis array with 64 microphones, placed at 1.2 meters from
     # the focal plan
     array = beamlib.arrays.Arcondoulis(
-        N=64, phi=11*np.pi/2, ex=0.9, ey=0.9,
+        N=64, phi=15*np.pi/2, ex=0.9, ey=0.9,
         r0=0.075,rmax=0.5,
         array_center=[0,0],z=1.2,
         )
@@ -51,7 +51,7 @@ if __name__ == '__main__':
     method = beamlib.imaging.DAMAS(array=array,grid=grid,frequency=2000)
     
     solve_args = [
-        dict(algo='Gauss',relax=0.1),
+        dict(algo='Gauss',relax=0.9,it_max=100),
         dict(algo='NNLS'),
         ]
     
@@ -70,7 +70,8 @@ if __name__ == '__main__':
             grid.x,grid.y,method.level, ax=ax)
         
         cbar = beamlib.visualize.surface.add_colorbar(
-            fig,mappable,label=r'$\Delta$ source power, dB',ax=ax,fraction=0.5)
+            fig,mappable,label=r'$\Delta$ source power, dB',
+            ax=ax,fraction=0.5)
         
         # plotting the array of microphones and the sources positions
         array.plot(ax=ax)
