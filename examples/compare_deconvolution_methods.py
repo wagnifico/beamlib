@@ -39,10 +39,10 @@ if __name__ == '__main__':
                [ grid.x[-2],  grid.y[2],  .0],
                [ grid.x[-1],  grid.y[1],  .0]]
     
-    # uncoherent sources of constant amplitude
     # sound = beamlib.signal.TonalMonopole(
     #     array,sources,frequencies=2000,amplitudes=1.0,
     #     )
+    # uncoherent sources of constant amplitude
     sound = beamlib.signal.UncoherentMonopole(
         array,sources,amplitudes=1.0,
         )
@@ -52,7 +52,7 @@ if __name__ == '__main__':
     
     method_args = dict(array=array,grid=grid,frequency=2000)
     
-    # loop for several deconvolutio techniques
+    # loop for several deconvolution techniques
     for method in [
             beamlib.imaging.ConventionalBF(**method_args),
             beamlib.imaging.DAMAS(**method_args),
