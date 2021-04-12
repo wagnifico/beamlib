@@ -256,7 +256,7 @@ def _single_frequency_fft(
     
     # TODO: this is calcualted everytime the function is called, maybe 
     #       reorganized the code so it is only done once
-    freq_vec = scipy.fft.fftfreq(nfft)[:nfft//2]*sampling_frequency
+    freq_vec = np.fft.fftfreq(nfft)[:nfft//2]*sampling_frequency
     k = np.argmin(np.abs(frequency - freq_vec))
     
     shape = x.shape[:-1] + ((x.shape[-1] - n_overlap)//n_step, nfft)
