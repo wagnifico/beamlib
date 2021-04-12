@@ -50,8 +50,8 @@ def plot_grid(x, y, Z, ax=None):
     dx, dy = x[1]-x[0], y[1]-y[0]
     Lx, Ly = x[-1]-x[0], y[-1]-y[0]
     
-    x_grid_limits = np.arange(x[0]+dx/2,x[-1]-dx/2,step=dx)
-    y_grid_limits = np.arange(x[0]+dy/2,y[-1]-dy/2,step=dy)
+    x_grid_limits = np.arange(x[0]-dx/2,x[-1]+dx/2,step=dx)
+    y_grid_limits = np.arange(x[0]-dy/2,y[-1]+dy/2,step=dy)
     
     if ax is None:
         # creating a new axis
