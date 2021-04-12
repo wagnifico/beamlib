@@ -152,6 +152,18 @@ class SignalBase():
         self._generate(**kwargs)
     
     
+    def cartography(self,grid):
+        """ Building a 2D sources map based on sources coordinates """
+        
+        source_map = np.zeros(grid.N)
+        
+        for i, source in enumerate(np.array(self.coordinates)):
+            index_source = np.argwhere((grid.coordinates == source).all(-1) )
+            source_map[index_source] = self.amplitudes[i]
+            
+        return source_map.reshape((grid.x.size, grid.y.size))
+    
+    
     def plot(self,ax=None):
         """ Function for plotting the sources positions. """
         if ax is None: ax = plt.gca()
