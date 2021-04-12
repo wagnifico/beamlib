@@ -121,10 +121,10 @@ def gauss_seidel(Y,B,it_max,relax,verbose):
         X0 = X.copy()
         for n in range(N):
             solution = Y[n] - (
-                np.sum(B[n,0:n-1]*X[0:n-1]) +  np.sum(B[n,n+1:]*X[n+1:])
+                np.sum(B[n,0:n-1]*X[0:n-1]) + np.sum(B[n,n+1:]*X[n+1:])
                 )
             # if source distribution is negative, set it to zero
-            X[n] = (1 - relax)*X[n] + relax*(solution > 0.0)*solution
+            X[n] = (1 - relax)*X[n] + relax*((solution > 0.0)*solution)
         
         if verbose:
                 print(
