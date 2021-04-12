@@ -188,6 +188,8 @@ class BeamformerBase():
         if remove_auto:
             A /= self.number_microphones**2 -self.number_microphones
         
+        A = np.real(A) # ignoring complex part - null
+        
         self.PSF = A
         
         return A
