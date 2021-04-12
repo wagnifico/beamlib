@@ -113,21 +113,18 @@ def gauss_seidel(Y,B,it_max,relax,verbose):
     it = 1
     if verbose: print('Iterative solution of the linear problem')
     while it < it_max:
-        
         if verbose and it % 10 == 0:
             # header
             print('{:>4} {:>12} {:>12} {:>12} {:>12}'.format(
                 'i','min X','max X','mean X','diff'))
-        
+            
         X0 = X.copy()
         for n in range(N):
             solution = Y[n] - (
-                np.sum(B[n,0:n-1]*X[0:n-1]) + 
-                np.sum(B[n,n+1:]*X[n+1:])
+                np.sum(B[n,0:n-1]*X[0:n-1]) +  np.sum(B[n,n+1:]*X[n+1:])
                 )
             # if source distribution is negative, set it to zero
-            X[n] = (1 - relax)*X[n] + \
-                   relax*(solution > 0.0)*solution
+            X[n] = (1 - relax)*X[n] + relax*(solution > 0.0)*solution
         
         if verbose:
                 print(

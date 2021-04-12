@@ -51,7 +51,7 @@ if __name__ == '__main__':
     method = beamlib.imaging.DAMAS(array=array,grid=grid,frequency=2000)
     
     solve_args = [
-        dict(algo='Gauss',relax=0.9),
+        dict(algo='Gauss',relax=0.1),
         dict(algo='NNLS'),
         ]
     
@@ -63,7 +63,8 @@ if __name__ == '__main__':
     
     for solve_arg, ax in zip(solve_args,axs):
         # performing the beamforming calculation
-        beamforming_map = method.solve(sound.CSM,verbose=True,**solve_arg)
+        beamforming_map = method.solve(
+            sound.CSM,verbose=True,**solve_arg)
     
         _, _, mappable = beamlib.visualize.surface.plot_grid(
             grid.x,grid.y,method.level, ax=ax)
