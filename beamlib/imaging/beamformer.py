@@ -20,11 +20,15 @@ class BeamformerBase():
         ----------
         
             array: array class instance contaning the coordinates of
-                   the microphones
+                the microphones
+                   
             grid: grid class instance containing the coordinates of the
-                  scan points
+                scan points
+            
             frequency: frequency where the analysis is performed
+            
             c0: speed of sound in m/s. Optional, default is 343 m/s
+            
             r0: distance to the center of the array of microphone in meters.
                 See `calc_steering`
         
@@ -57,11 +61,15 @@ class BeamformerBase():
         ----------
         
             scan_coords: numpy array with coordinates of scan points. N by 3
-                    array with [x,y,z] coordinates in meters
+                array with [x,y,z] coordinates in meters
+            
             mic_coords: numpy array with coordinates of microphones. M by 3
-                    array with [x,y,z] coordinates in meters
+                array with [x,y,z] coordinates in meters
+            
             frequency: frequency to be analyzed in Hz
+            
             c0: sound speed. Optional, default is 343 m/s
+            
             r0: distance to the center of the array of microphone in meters.
                 Optional, None as default. If given, the steering vector is
                 going to be normalized by the amplitude of the sterring
@@ -72,6 +80,7 @@ class BeamformerBase():
         
             e: steering vectors, [M,N] array, each row corresponds to a
                microphone
+              
             w: weighted steering vector
         
         """
