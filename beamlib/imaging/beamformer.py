@@ -10,6 +10,7 @@ beamforming solvers
 """
 
 import numpy as np
+MACHINE_EPS = np.finfo(np.float64).eps
 
 class BeamformerBase():
     
@@ -216,7 +217,7 @@ def calculate_level(A):
     to remove ilegal mathematical operations
     
     """
-    A[A <= 0] = 1e-200
+    A[A <= 0] = MACHINE_EPS
     return 10*np.log10(A/np.nanmax(A))
 
 
