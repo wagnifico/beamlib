@@ -22,22 +22,22 @@ if __name__ == '__main__':
     array = beamlib.arrays.Arcondoulis(
         N=64, phi=11*np.pi/2, ex=0.9, ey=0.9,
         r0=0.1,rmax=0.5,
-        array_center=[0,0],z=1.2,
+        array_center=[0,0],z=0.0,
         )
     
     # Defining the the scanning grid
     # Uniform square mesh, from -0.5 to 0.5 with 15 points on each side
     grid = beamlib.grid.Uniform(
-        n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0)
+        n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=1.2)
     
     # reproducing the source distribution as in Figure 12 of
     # Xu et al. 2021
-    sources = [[  grid.x[0], grid.y[-1],  .0],
-               [  grid.x[4],  grid.y[0],  .0],
-               [  grid.x[7],  grid.y[0],  .0],
-               [  grid.x[9],  grid.y[3],  .0],
-               [ grid.x[-2],  grid.y[2],  .0],
-               [ grid.x[-1],  grid.y[1],  .0]]
+    sources = [[  grid.x[0], grid.y[-1],  1.2],
+               [  grid.x[4],  grid.y[0],  1.2],
+               [  grid.x[7],  grid.y[0],  1.2],
+               [  grid.x[9],  grid.y[3],  1.2],
+               [ grid.x[-2],  grid.y[2],  1.2],
+               [ grid.x[-1],  grid.y[1],  1.2]]
     
     # sound = beamlib.signal.TonalMonopole(
     #     array,sources,frequencies=2000,amplitudes=1.0,

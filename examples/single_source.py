@@ -17,24 +17,24 @@ import beamlib
 if __name__ == '__main__':
     
     # Defining the microphone array
-    # Underbrink with 65 microphones, placed at 1.2 meters from
+    # Underbrink with 65 microphones, placed at 0.0 meters from
     # the focal plan
     array = beamlib.arrays.Underbrink(
         Na=8, Nm=8, v=5*np.pi/16, r0=0.1, rmax=0.5,
-        array_center=[0,0], z=1.2, center_mic=True,
+        array_center=[0,0], z=0.0, center_mic=True,
         )
     
     # Defining the the scanning grid
     # Uniform square mesh, from -0.5 to 0.5 with 15 points on each side
     grid = beamlib.grid.Uniform(
-        n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=0.0)
+        n=15,x=[-0.5,0.5],y=[-0.5,0.5],z=1.2)
     
-    # Creating synthetic sound for a source at [0,0,0]
+    # Creating synthetic sound for a source at [0,0,1.2]
     
     # sinusoidal source
     sound = beamlib.signal.TonalMonopole(
         array,
-        [[0.0,0.0,0.0]],
+        [[0.0,0.0,1.2]],
         frequencies=2000,
         )
     # calculate cross-spectral matrix (CSM)
@@ -43,7 +43,7 @@ if __name__ == '__main__':
     # uncoherent source
     sound = beamlib.signal.UncoherentMonopole(
         array,
-        [[0.0,0.0,0.0]],
+        [[0.0,0.0,1.2]],
         )
     # calculate cross-spectral matrix (CSM)
     sound.calc_CSM(nfft=512,frequency=2000)
