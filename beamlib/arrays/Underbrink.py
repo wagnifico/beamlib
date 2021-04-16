@@ -9,7 +9,7 @@ class Underbrink(ArrayBase):
                  
     def __init__(self,
              Na=8, Nm=8, v=5*np.pi/16, r0=0.1, rmax=0.5,
-             array_center=[0,0],z=1.0,center_mic=True):
+             array_center=[0,0],z=0.0,center_mic=True):
         """ Planar Underbrink array
         
         As defined in:
@@ -19,27 +19,35 @@ class Underbrink(ArrayBase):
             17–20 Nov, 2013, Victor Harbor, Australia
         
         Default values return an array with 65 microphones centered
-        at [x,y,z] = [0.0, 0.0, 1.0].
+        at [x,y,z] = [0.0, 0.0, 0.0].
         
         ARGUMENTS
         ----------
             
             Na: number of spirals
+            
             Nm: number of microphones per spiral
+            
             v: spiral angle, rad
+            
             r0: starting radius in meters, 0.1 m as default
+            
             rmax: final radius in meters, 0.5 m as default
+            
             array_center: coordinates of the center of the array in meters,
-                          [0, 0] as default
-            z: z coordinate of the array (in meters), 1.0 as default
+                [0, 0] as default
+                
+            z: z coordinate of the array (in meters), 0.0 as default
+            
             center_mic: boolean to define to add a central microphone,
-                        True as default
+                True as default
         
         """
         
         v_cot = np.arctan(v)
         r = np.zeros((Na,Nm))
         self.number_microphones = r.size
+        self.center = [*array_center,z]
         
         theta = r.copy()
         r[:,0] = r0

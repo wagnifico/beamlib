@@ -9,7 +9,7 @@ class Archimedean(ArrayBase):
                  
     def __init__(self,
                  N=64, phi=11*np.pi/2, r0=0.1,rmax=0.5,
-                 array_center=[0,0],z=1.0):
+                 array_center=[0,0],z=0.0):
         """ Archimedean spiral array
         
         As defined in:
@@ -19,25 +19,32 @@ class Archimedean(ArrayBase):
             17–20 Nov, 2013, Victor Harbor, Australia
         
         Default values return an array with 64 microphones centered
-        at [x,y,z] = [0.0, 0.0, 1.0].
+        at [x,y,z] = [0.0, 0.0, 0.0].
         
         ARGUMENTS
         ----------
             
             N: number of microphones
+            
             phi: total angle of the spiral sweeps, rad
+            
             r0: starting radius in meters, 0.1 m as default
+            
             rmax: final radius in meters, 0.5 m as default
+            
             array_center: coordinates of the center of the array in meters,
-                          [0, 0] as default
-            z: z coordinate of the array (in meters), 1.0 as default
+                [0, 0] as default
+                
+            z: z coordinate of the array (in meters), 0.0 as default
+            
             center_mic: boolean to define to add a central microphone,
-                        True as default
+                True as default
         
         """
         
         self.name = 'archimedean'
         self.number_microphones = N
+        self.center = [*array_center,z]
         
         mic_x = np.zeros((N,1))
         mic_y = mic_x.copy()
