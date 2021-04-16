@@ -65,7 +65,8 @@ class ArrayBase():
             self.coordinates[m,:] = \
                 [microphone.attrib[dim] for dim in ('x','y','z')]
     
-    def qualify(self,frequency,grid=None,source=None,c0=343):
+    def qualify(self,frequency,grid=None,source=None,c0=343,
+                threshold=0,refinement_factor=1.2):
         """ Estimates beamwidth and Maximun Sidelobe Level (MSL)
         
         Follows the procedure proposed in:
@@ -74,118 +75,161 @@ class ArrayBase():
             arrays." Proceedings of the Australian Acoustical Society AAS2013
             Victor Harbor 1 (2013): 5.
         
-         First, calculates the array response on the given grid points and 
-         frequency. Radial derivative, based on main lobe position, is
-         calculated using second order precision.
-         
-         The main lobe limit is defined by a contour of null radial derivatice,
-         calculated with the matplotlib contour function. The beam width
-         equals twice the average distance from the main lobe (peak) to the
-         vertices of the limiting path.
-         
-         MSL equals the maximal value outside the delimited region.
-         
+        First, calculates the array response on the given grid points and 
+        frequency. Radial derivative, based on main lobe position, is
+        calculated using second order precision.
+        
+        The main lobe limit is defined by a contour of null radial derivatice,
+        calculated with the matplotlib contour function. The beam width
+        equals twice the average distance from the main lobe (peak) to the
+        vertices of the limiting path.
+        
+        MSL equals the maximal value outside the delimited region.
+        
+        This method is only adapted to uniform, square grid
+        with dx = dy = constant.
+        
         ARGUMENTS
         ----------
         
             frequency: frequency to consider, in Hertz
             
             grid: grid instance. Must contains the scanning grid coordinates
-                in meters. Optional, default (None), creates a 501 x 501
+                in meters. Optional, default (None), creates a 101 x 101
                 uniform grid, x and y [-0.5,0.5], 1.0 from the array, 
             
             source: tuple with the source coordinates. Optional, default (None)
                 selects the grid central point.
             
             c0: speed of sound in m/s. Optional, default is 343 m/s
+            
+            threshold: due to the nature of the algorithm, for some cases,
+                the contour of null derivative does not contours the
+                mainlob, thus, the returned valeu is incorrect. If argument
+                `threshold` is provided, calculations will be performed for
+                several grid refinements until at least 3 successfull 
+                main lobes delimitation. A successful run is one that rerturns
+                a MSL bigger than `threshold`. Default value (0), uses a
+                single refinement.
+                
+            refinement_factor: factor to be used on automatic grid refinement
+                when `threshold` is provided. Default is 50% (1.5)
         
         RETURNS
         ---------
         
-            beamwidth: main lobe beam width in meters.
+            beamwidth: main lobe beam width in meters. Average of runs with
+                different grid refinements if `threshold` is defined
         
             MSL: Maximun Sidelobe Level (MSL), relative to the main lobe.
                 Maximun level for the gird points that are located oustide
                 the circle that contours the main lobe with radius
-                of `beamwidth/2`
+                of `beamwidth/2`. Average of runs with different grid
+                refinements if `threshold` is defined
         
         """
         
-        map_shape = [grid.x.size,grid.y.size]
         
         if grid is None:
             grid = beamlib.grid.Uniform(
-                n=501,x=[-0.5,0.5],y=[-0.5,0.5],z=1.0)
+                n=101,x=[-0.5,0.5],y=[-0.5,0.5],z=1.0)
         if source is None:
             source = [
                 (np.min(coords) + np.max(coords))/2
                     for coords in grid.coordinates.T
             ]
         
-        W = calc_array_response(
-            array=self,grid=grid,frequency=frequency,source=source,c0=c0)
+        beamwidths, MSLs = [], []
         
-        W_power = 10*np.log10(W*W.conj()/np.max(W*W.conj()))
+        # smaller than grid actual size so the first iteration is with non refined
+        grid_size = float(grid.x.size)/refinement_factor
         
-        W_map = np.real(W).reshape(map_shape)
-        
-        # selecting the main lobe
-        index_main_lobe = np.argmax(W)
-        coords_main_lobe = grid.coordinates[index_main_lobe,:-1]
-        x_main_lobe, y_main_lobe = coords_main_lobe
-        
-        delta_X = grid.coordinates[:,0] - x_main_lobe
-        delta_Y = grid.coordinates[:,1] - y_main_lobe
-        R = np.sqrt(delta_X**2 + delta_Y**2)
-        Theta = np.arctan2(delta_Y,delta_X)
-        theta = Theta.reshape(map_shape)
-        
-        dx = grid.x[1] - grid.x[0]
-        dy = grid.y[1] - grid.y[0]
-        
-        # second order accurate central differences in the interior points
-        # and forward or backwards differences at the boundaries
-        dW_dx = np.gradient(W_map, dx, axis=1, edge_order=2)
-        dW_dy = np.gradient(W_map, dy, axis=0, edge_order=2)
-        # convert to radial derivative
-        dW_dr = dW_dx*np.cos(theta) + dW_dy*np.sin(theta)
-        
-        # creating a contour to get the region of the main lobe
-        fig, ax = plt.subplots()
-        dWdr_contour = ax.contour(
-            grid.x, grid.y,dW_dr,
-            levels=[0],linewidths=[1.0],colors=['k'],
-            )
-        # define the main lobe regions and calculate beamwidth and MSL
-        # getting the contour - the one that contains the main lob
-        paths = dWdr_contour.collections[0].get_paths()
-        del dWdr_contour
-        plt.close(fig)
-        
-        contains_lobe = np.zeros(len(paths),dtype=bool)
-        areas = contains_lobe.copy() + float('Inf')
-        for index_path, path in enumerate(paths):
-            contains_lobe[index_path] = path.contains_point(coords_main_lobe)
-            if contains_lobe[index_path]:
-                areas[index_path] = calc_path_area(path)
-        # selecting the path as the smallest polygon that contains the source
-        index_selected_path = np.arange(len(paths))[contains_lobe][
-            np.argmin(areas[contains_lobe])
-            ]
-        path_main_lobe = paths[index_selected_path]
-        
-        vertices = path_main_lobe.vertices
-        radius = np.sqrt(
-            np.sum(
-                (vertices - coords_main_lobe*np.ones((len(vertices),1)))**2,
-                axis=1
+        while len(MSLs) < 3:
+            
+            # adding twice as many points
+            grid_size *= refinement_factor
+            grid_ref = beamlib.grid.Uniform(
+                n=int(grid_size),
+                x=[grid.x[0],grid.x[-1]],
+                y=[grid.y[0],grid.y[-1]],
+                z=grid.coordinates[0,-1])
+            grid = grid_ref
+            map_shape = [grid.x.size,grid.y.size]
+            
+            W = calc_array_response(
+                array=self,grid=grid,frequency=frequency,source=source,c0=c0)
+            
+            W_power = 10*np.log10(W*W.conj()/np.max(W*W.conj()))
+            
+            W_map = np.real(W).reshape(map_shape)
+            
+            # selecting the main lobe
+            index_main_lobe = np.argmax(W)
+            coords_main_lobe = grid.coordinates[index_main_lobe,:-1]
+            x_main_lobe, y_main_lobe = coords_main_lobe
+            
+            delta_X = grid.coordinates[:,0] - x_main_lobe
+            delta_Y = grid.coordinates[:,1] - y_main_lobe
+            R = np.sqrt(delta_X**2 + delta_Y**2)
+            Theta = np.arctan2(delta_Y,delta_X)
+            theta = Theta.reshape(map_shape)
+            
+            dx = grid.x[1] - grid.x[0]
+            dy = grid.y[1] - grid.y[0]
+            
+            # second order accurate central differences in the interior points
+            # and forward or backwards differences at the boundaries
+            dW_dx = np.gradient(W_map, dx, axis=1, edge_order=2)
+            dW_dy = np.gradient(W_map, dy, axis=0, edge_order=2)
+            # convert to radial derivative
+            dW_dr = dW_dx*np.cos(theta) + dW_dy*np.sin(theta)
+            
+            # creating a contour to get the region of the main lobe
+            fig, ax = plt.subplots()
+            dWdr_contour = ax.contour(
+                grid.x, grid.y,dW_dr,
+                levels=[0],linewidths=[1.0],colors=['k'],
                 )
-            )
+            # define the main lobe regions and calculate beamwidth and MSL
+            # getting the contour - the one that contains the main lob
+            paths = dWdr_contour.collections[0].get_paths()
+            del dWdr_contour
+            plt.close(fig)
+            
+            contains_lobe = np.zeros(len(paths),dtype=bool)
+            areas = contains_lobe.copy() + float('Inf')
+            for index_path, path in enumerate(paths):
+                contains_lobe[index_path] = path.contains_point(coords_main_lobe)
+                if contains_lobe[index_path]:
+                    areas[index_path] = calc_path_area(path)
+            # selecting the path as the smallest polygon that contains the source
+            index_selected_path = np.arange(len(paths))[contains_lobe][
+                np.argmin(areas[contains_lobe])
+                ]
+            path_main_lobe = paths[index_selected_path]
+            
+            vertices = path_main_lobe.vertices
+            radius = np.sqrt(
+                np.sum(
+                    (vertices - coords_main_lobe*np.ones((len(vertices),1)))**2,
+                    axis=1
+                    )
+                )
+            
+            beamwidth = 2*np.mean(radius)
+            mask_outside_main_lobe = R >= beamwidth/2
+            MSL = np.max(np.real(W_power[mask_outside_main_lobe]))
+            
+            # copy values to force stop after 1st iteration
+            if threshold == 0: MSLs = [MSL,MSL]
+            
+            if MSL <= threshold:
+                MSLs.append(MSL)
+                beamwidths.append(beamwidth)
         
-        beamwidth = 2*np.mean(radius)
-        mask_outside_main_lobe = R >= beamwidth/2
-        MSL = np.max(np.real(W_power[mask_outside_main_lobe]))
-    
+        beamwidth = np.mean(beamwidths)
+        MSL = np.mean(MSLs)
+        
         return beamwidth, MSL
 
 
