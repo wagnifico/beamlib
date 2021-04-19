@@ -50,7 +50,18 @@ class GridBase():
                 [grid_point.attrib[dim] for dim in ('x','y','z')]
         
         if self.name == 'Uniform':
-            self.x = np.sort(np.unique(self.coordinates[:,0]))
-            self.y = np.sort(np.unique(self.coordinates[:,1]))
+            # returning an Uniform class instance
+            return _instantiate(self)
         
 
+def _instantiate(base):
+    """ Instancing GridBase child classes """
+    from .Uniform import Uniform
+
+    if base.name == 'Uniform':
+        x = [fun(base.coordinates[:,0]) for fun in (np.min,np.max)]
+        y = [fun(base.coordinates[:,1]) for fun in (np.min,np.max)]
+        z = base.coordinates[0,-1]
+        n = int(np.sqrt(base.N))
+        
+        return Uniform(n=n,x=x,y=y,z=z)
