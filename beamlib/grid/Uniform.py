@@ -39,8 +39,8 @@ class Uniform(GridBase):
     def refine(self,n=15):
         """ Returned a refined instance of the grid """
         
-        x = [self.x[0],self.x[1]]
-        y = [self.y[0],self.y[1]]
+        x = [self.x[0],self.x[-1]]
+        y = [self.y[0],self.y[-1]]
         z = self.coordinates[0,-1]
         
         return Uniform(n=n,x=x,y=y,z=z)
