@@ -66,7 +66,7 @@ class ArrayBase():
                 [microphone.attrib[dim] for dim in ('x','y','z')]
     
     def qualify(self,frequency,grid=None,source=None,c0=343,
-                threshold=0,refinement_factor=1.2):
+                max_level=0,refinement_factor=1.2):
         """ Estimates beamwidth and Maximun Sidelobe Level (MSL)
         
         Follows the procedure proposed in:
@@ -103,17 +103,17 @@ class ArrayBase():
             
             c0: speed of sound in m/s. Optional, default is 343 m/s
             
-            threshold: due to the nature of the algorithm, for some cases,
+            max_level: due to the nature of the algorithm, for some cases,
                 the contour of null derivative does not contours the
-                mainlob, thus, the returned valeu is incorrect. If argument
-                `threshold` is provided, calculations will be performed for
+                mainlobe, thus, the returned valeu is incorrect. If argument
+                `max_level` is provided, calculations will be performed for
                 several grid refinements until at least 3 successfull 
                 main lobes delimitation. A successful run is one that rerturns
-                a MSL bigger than `threshold`. Default value (0), uses a
+                a MSL lower than `max_level`. Default value (0), uses a
                 single refinement.
                 
             refinement_factor: factor to be used on automatic grid refinement
-                when `threshold` is provided. Default is 50% (1.5)
+                when `min` is provided. Default is 50% (1.5)
         
         RETURNS
         ---------
@@ -221,9 +221,9 @@ class ArrayBase():
             MSL = np.max(np.real(W_power[mask_outside_main_lobe]))
             
             # copy values to force stop after 1st iteration
-            if threshold == 0: MSLs = [MSL,MSL]
+            if max_level == 0: MSLs = [MSL,MSL]
             
-            if MSL <= threshold:
+            if MSL <= max_level:
                 MSLs.append(MSL)
                 beamwidths.append(beamwidth)
         
