@@ -66,7 +66,7 @@ class ArrayBase():
                 [microphone.attrib[dim] for dim in ('x','y','z')]
     
     def qualify(self,frequency,grid=None,source=None,c0=343,
-                max_level=0,refinement_factor=1.2):
+                max_level=0,refinement_factor=1.5):
         """ Estimates beamwidth and Maximun Sidelobe Level (MSL)
         
         Follows the procedure proposed in:
