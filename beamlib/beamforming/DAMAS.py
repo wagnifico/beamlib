@@ -30,7 +30,7 @@ class DAMAS(BeamformerBase):
         self.name = 'DAMAS'
     
     def solve(self,CSM,algo='NNLS',it_max=100,relax=1.0,
-              remove_auto=True,verbose=False):
+              remove_auto=False,verbose=False):
         """ DAMAS deconvolution method
         
         First calculates the convetional beamforming map and later apply
@@ -44,19 +44,26 @@ class DAMAS(BeamformerBase):
         ----------
         
             CSM: cross-spectral matrix, shape [M,M]
+            
             algo: string indicating the algorithm used for solving the
-                  linear system. Current options are:
-                    - `Gauss` - Gauss-Seidel
-                    - `NNLS` - non-negative least squares solver (default)
+                linear system. Current options are:
+                  - `Gauss` - Gauss-Seidel
+                  - `NNLS` - non-negative least squares solver (default)
+                  
             it_max: maximal number of iterations, only considered in the
-                    Gauss-Seidel algorithm. Optional, default is 100
+                Gauss-Seidel algorithm. Optional, default is 100
+            
             relax: relaxation factor, only considered in the
-                   Gauss-Seidel algorithm. Optional, default is 1.0
+                Gauss-Seidel algorithm. Optional, default is 1.0
+            
             remove_auto: boolean indicating if diagonal removal is performed.
-                         Optional, default is True
+                Optional, default is `False`. Preliminary analysis show that
+                the Gaussian solver performs better without diagonal removal,
+                the opposite forthe NNLS solver.
+            
             verbose: print on terminal the convergence of the iterative
-                     solution, only considered in the Gauss-Seidel algorithm.
-                     Optional, default is False
+                solution, only considered in the Gauss-Seidel algorithm.
+                Optional, default is False
         
         RETURNS
         ----------
