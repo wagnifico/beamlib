@@ -16,7 +16,7 @@ from .beamformer import vector_prod, calculate_level
 class ConventionalBF(BeamformerBase):
     
     def set_parameters(self):
-        self.name = 'ConventionalBF'
+        self.name = 'CBF'
     
     def solve(self,CSM):
         """ Calculating the least-squares solution for the delay-and-sum
