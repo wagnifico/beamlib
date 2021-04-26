@@ -54,10 +54,10 @@ if __name__ == '__main__':
     
     # loop for several deconvolution techniques
     for method in [
-            beamlib.imaging.ConventionalBF(**method_args),
-            beamlib.imaging.DAMAS(**method_args),
-            beamlib.imaging.CLEAN_PSF(**method_args),
-            beamlib.imaging.CLEAN_SC(**method_args),
+            beamlib.beamforming.ConventionalBF(**method_args),
+            beamlib.beamforming.DAMAS(**method_args),
+            beamlib.beamforming.CLEAN_PSF(**method_args),
+            beamlib.beamforming.CLEAN_SC(**method_args),
             ]:
         # performing the beamforming calculation
         beamforming_map = method.solve(sound.CSM)

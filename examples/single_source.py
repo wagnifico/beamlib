@@ -56,13 +56,13 @@ if __name__ == '__main__':
     # scan points
     
     # Conventional beamforming
-    method = beamlib.imaging.ConventionalBF(
+    method = beamlib.beamforming.ConventionalBF(
          array=array,grid=grid,frequency=2000)
     # performing the beamforming calculation
     beamforming_map = method.solve(sound.CSM)
     
     # DAMAS
-    # method = beamlib.imaging.DAMAS(
+    # method = beamlib.beamforming.DAMAS(
     #      array=array,grid=grid,frequency=2000)
     # # performing the beamforming calculation
     # beamforming_map = method.solve(sound.CSM,algo='NNLS')

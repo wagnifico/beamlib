@@ -48,7 +48,7 @@ if __name__ == '__main__':
     # calculate cross-spectral matrix (CSM)
     sound.calc_CSM(nfft=512,frequency=2000)
     
-    method = beamlib.imaging.DAMAS(array=array,grid=grid,frequency=2000)
+    method = beamlib.beamforming.DAMAS(array=array,grid=grid,frequency=2000)
     
     solve_args = [
         dict(algo='Gauss',relax=0.9,it_max=100),

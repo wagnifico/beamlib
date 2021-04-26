@@ -7,7 +7,7 @@ from .arrays import __init__
 
 from .grid import __init__
 
-from .imaging import __init__
+from .beamforming import __init__
 
 from .signal import __init__
 
