@@ -51,8 +51,10 @@ if __name__ == '__main__':
     method = beamlib.beamforming.DAMAS(array=array,grid=grid,frequency=2000)
     
     solve_args = [
-        dict(algo='Gauss',relax=0.9,it_max=100),
-        dict(algo='NNLS'),
+        dict(algo='Gauss',relax=0.9,it_max=100,remove_auto=True),
+        dict(algo='Gauss',relax=0.9,it_max=100,remove_auto=False),
+        dict(algo='NNLS',remove_auto=True),
+        dict(algo='NNLS',remove_auto=False),
         ]
     
     fig, axs = plt.subplots(
@@ -79,5 +81,7 @@ if __name__ == '__main__':
         # defining the colomap/colorbar limits
         mappable.set_clim([-15,0])
         
-        ax.set_title(solve_arg['algo'], size=7)
+        title = solve_arg['algo']
+        if not solve_arg['remove_auto']: title += ' (with diagonal)'
+        ax.set_title(title, size=7)
     
