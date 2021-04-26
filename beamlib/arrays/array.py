@@ -203,23 +203,35 @@ class ArrayBase():
                 if contains_lobe[index_path]:
                     areas[index_path] = calc_path_area(path)
             # selecting the path as the smallest polygon that contains the source
-            index_selected_path = np.arange(len(paths))[contains_lobe][
-                np.argmin(areas[contains_lobe])
-                ]
-            path_main_lobe = paths[index_selected_path]
-            
-            vertices = path_main_lobe.vertices
-            radius = np.sqrt(
-                np.sum(
-                    (vertices - coords_main_lobe*np.ones((len(vertices),1)))**2,
-                    axis=1
+            try:
+                index_selected_path = np.arange(len(paths))[contains_lobe][
+                    np.argmin(areas[contains_lobe])
+                    ]
+                path_main_lobe = paths[index_selected_path]
+                
+                vertices = path_main_lobe.vertices
+                radius = np.sqrt(
+                    np.sum(
+                        (vertices - coords_main_lobe*np.ones((len(vertices),1)))**2,
+                        axis=1
+                        )
                     )
-                )
-            
+            except(ValueError):
+                # in the case where no closed contour could be defined,
+                # defining the radius of the inscribed circle and selecting MSL 
+                # based on that
+                radius = (1/2)*np.min(
+                    np.sqrt(
+                        [(np.max(m) - np.min(m))**2.0 
+                            for m in (grid.x, grid.y)
+                            ]
+                        )
+                    )
+
             beamwidth = 2*np.mean(radius)
             mask_outside_main_lobe = R >= beamwidth/2
             MSL = np.max(np.real(W_power[mask_outside_main_lobe]))
-            
+        
             # copy values to force stop after 1st iteration
             if max_level == 0: MSLs = [MSL,MSL]
             
