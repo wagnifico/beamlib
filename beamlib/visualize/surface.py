@@ -16,18 +16,24 @@ FIGURE_SIZE=(8/2.54,6/2.4)
 import numpy as np
 
 
-def plot_grid(x, y, Z, ax=None):
+def plot_grid(x, y, Z, ax=None, rasterized=False):
     """ Plot array Z as a rectangular grid with no interpolation
     
     ARGUMENTS
     ----------
     
         x: grid discretization in x, `nx` values
+        
         y: grid discretization in y, `ny` values
+        
         Z: numpy array with the values to be ploted. Array format is either
            [nx, ny] or [nx*ny, 1]
+           
         ax: axis where to plot the grid. Optional, if None a new figure and
             axis will be created
+            
+        rasterized: make imshow rasterized, that is, map will be in bitmap
+            when saving in vectorial format. Optional, default is false
     
     RETURNS
     ----------
@@ -69,6 +75,7 @@ def plot_grid(x, y, Z, ax=None):
         extent=[x[0]-dx/2,x[-1]+dx/2,
                 y[0]-dy/2,y[-1]+dy/2],
         origin='lower',
+        rasterized=rasterized,
         )
     
     ax.xaxis.set_minor_locator(FixedLocator(x_grid_limits))
