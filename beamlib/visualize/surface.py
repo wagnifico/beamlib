@@ -70,7 +70,7 @@ def plot_grid(x, y, Z, ax=None, rasterized=False):
     
     mappable = ax.imshow(
         Z,
-        interpolation='none',
+        interpolation='antialiased',
         cmap='hot_r',
         extent=[x[0]-dx/2,x[-1]+dx/2,
                 y[0]-dy/2,y[-1]+dy/2],
