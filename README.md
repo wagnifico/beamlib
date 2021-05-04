@@ -2,6 +2,10 @@
 
 Library for performing acoustic beamforming from signal obtained with an array of microphones.
 
+This is part of the POLA3 project.
+
+Wagner Gonçalves Pinto
+
 ## Methods
 
 - classical delay-and-sum algorithm
@@ -17,6 +21,4 @@ Library for performing acoustic beamforming from signal obtained with an array o
 - Arcondoulis array 
 - Underbrink
 
-This is part of the POLA3 project.
 
-Wagner Gonçalves Pinto
