@@ -15,8 +15,6 @@ As defined in:
         
 """
 
-import warnings
-
 import numpy as np
 import scipy.optimize
 
