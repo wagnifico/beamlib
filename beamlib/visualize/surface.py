@@ -42,7 +42,9 @@ def plot_grid(x, y, Z, ax=None, cmap='hot_r', rasterized=False):
     ----------
     
         fig: matplotlib Figure object that contains the plot
+        
         ax: matplotlib Axis object that contains the plot
+        
         mappable: matplotlib AxesImage with the image plot
     
     """
