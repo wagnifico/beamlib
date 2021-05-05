@@ -16,7 +16,7 @@ FIGURE_SIZE=(8/2.54,6/2.4)
 import numpy as np
 
 
-def plot_grid(x, y, Z, ax=None, rasterized=False):
+def plot_grid(x, y, Z, ax=None, cmap='hot_r', rasterized=False):
     """ Plot array Z as a rectangular grid with no interpolation
     
     ARGUMENTS
@@ -31,6 +31,9 @@ def plot_grid(x, y, Z, ax=None, rasterized=False):
            
         ax: axis where to plot the grid. Optional, if None a new figure and
             axis will be created
+            
+        cmap: colormap. Default is reverse hot colormap (`hot_r`), with white
+            at the beginning and black at the end
             
         rasterized: make imshow rasterized, that is, map will be in bitmap
             when saving in vectorial format. Optional, default is false
@@ -71,7 +74,7 @@ def plot_grid(x, y, Z, ax=None, rasterized=False):
     mappable = ax.imshow(
         Z,
         interpolation='antialiased',
-        cmap='hot_r',
+        cmap=cmap,
         extent=[x[0]-dx/2,x[-1]+dx/2,
                 y[0]-dy/2,y[-1]+dy/2],
         origin='lower',
