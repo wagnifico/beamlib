@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import matplotlib.pyplot as plt
 
-import beamlib.grid
+from .. import grid as beamlibgrid
 
 
 class ArrayBase():
@@ -131,7 +131,7 @@ class ArrayBase():
         
         
         if grid is None:
-            grid = beamlib.grid.Uniform(
+            grid = beamlibgrid.Uniform(
                 n=101,x=[-0.5,0.5],y=[-0.5,0.5],z=1.0)
         if source is None:
             source = [
@@ -148,7 +148,7 @@ class ArrayBase():
             
             # adding twice as many points
             grid_size *= refinement_factor
-            grid_ref = beamlib.grid.Uniform(
+            grid_ref = beamlibgrid.Uniform(
                 n=int(grid_size),
                 x=[grid.x[0],grid.x[-1]],
                 y=[grid.y[0],grid.y[-1]],
