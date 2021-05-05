@@ -6,8 +6,6 @@ Functions used to visualize the result
 
 """
 
-import matplotlib
-# matplotlib.use('Agg') # backend only
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator
 
