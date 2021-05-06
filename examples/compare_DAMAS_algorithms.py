@@ -40,8 +40,8 @@ if __name__ == '__main__':
                [ grid.x[-2],  grid.y[2],  1.2],
                [ grid.x[-1],  grid.y[1],  1.2]]
     
-    # uncoherent sources of constant amplitude
-    sound = beamlib.signal.UncoherentMonopole(
+    # incoherent sources of constant amplitude
+    sound = beamlib.signal.IncoherentMonopole(
         array,sources,amplitudes=1.0,
         )
     

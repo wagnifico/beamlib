@@ -2,5 +2,5 @@
 # -*- coding: utf-8 -*-
 
 from .signal import SignalBase
-from .UncoherentMonopole import UncoherentMonopole
+from .IncoherentMonopole import IncoherentMonopole
 from .TonalMonopole import TonalMonopole

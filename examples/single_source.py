@@ -40,8 +40,8 @@ if __name__ == '__main__':
     # calculate cross-spectral matrix (CSM)
     sound.calc_CSM()
     
-    # uncoherent source
-    sound = beamlib.signal.UncoherentMonopole(
+    # incoherent source
+    sound = beamlib.signal.IncoherentMonopole(
         array,
         [[0.0,0.0,1.2]],
         )

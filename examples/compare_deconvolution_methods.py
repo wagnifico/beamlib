@@ -43,7 +43,7 @@ if __name__ == '__main__':
     #     array,sources,frequencies=2000,amplitudes=1.0,
     #     )
     # uncoherent sources of constant amplitude
-    sound = beamlib.signal.UncoherentMonopole(
+    sound = beamlib.signal.IncoherentMonopole(
         array,sources,amplitudes=1.0,
         )
     

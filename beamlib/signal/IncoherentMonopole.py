@@ -13,7 +13,7 @@ import numpy as np
 
 from .signal import SignalBase
 
-class UncoherentMonopole(SignalBase):
+class IncoherentMonopole(SignalBase):
     
     def _generate(self,sampling_frequency=51200,sampling_time=1.0,):
         """ Signal generation

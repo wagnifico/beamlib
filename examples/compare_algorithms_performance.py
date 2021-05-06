@@ -31,8 +31,8 @@ if __name__ == '__main__':
         grid.coordinates[ind,:] 
             for ind in np.random.randint(0, high=grid.N, size=10)
         ]
-    # uncoherent sources of constant amplitude
-    sound = beamlib.signal.UncoherentMonopole(
+    # incoherent sources of constant amplitude
+    sound = beamlib.signal.IncoherentMonopole(
         array,sources,amplitudes=1.0,
         )
     
