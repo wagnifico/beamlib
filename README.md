@@ -4,8 +4,6 @@ Library for performing acoustic beamforming from signal obtained with an array o
 
 This is part of the POLA3 project.
 
-Wagner Gonçalves Pinto
-
 ## Methods
 
 - classical delay-and-sum algorithm
@@ -22,9 +20,13 @@ Wagner Gonçalves Pinto
 
 # Usage
 
-First you need to clone this repository in yout machine. You may either load the files directly (package is located in [src/beamlib](src/beamlib) or install it using pip (from this folder):
+First you need to clone this repository in yout machine.
+
+You may either load the files directly (package is located in [src/beamlib](/src/beamlib)) or install it using pip (from this folder):
 
 ```shell
 pip install .
 ```
+
+Scripts available in [examples](/examples) folder have some examples with the generation of synthetic signals, calculation of conventional beaforming maps and application of a deconvolution algorithm.
 
