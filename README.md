@@ -10,8 +10,7 @@ Wagner Gonçalves Pinto
 
 - classical delay-and-sum algorithm
 - DAMAS - https://doi.org/10.1016/j.jsv.2005.12.046
-- CLEAN-PSF - https://doi.org/10.2514/6.2007-3436
-- CLEAN-SC - https://doi.org/10.2514/6.2007-3436
+- CLEAN-PSF and CLEAN-SC - https://doi.org/10.2514/6.2007-3436
 
 ## Implemented microphone arrays
 
@@ -21,9 +20,9 @@ Wagner Gonçalves Pinto
 - Arcondoulis array 
 - Underbrink
 
-# Installation
+# Usage
 
-Clone this repository. You may either load the files directly (package is located in src/beamlib) or install it using pip (from this folder):
+First you need to clone this repository in yout machine. You may either load the files directly (package is located in [src/beamlib](src/beamlib) or install it using pip (from this folder):
 
 ```shell
 pip install .
