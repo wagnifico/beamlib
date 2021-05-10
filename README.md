@@ -21,4 +21,11 @@ Wagner Gonçalves Pinto
 - Arcondoulis array 
 - Underbrink
 
+# Installation
+
+Clone this repository. You may either load the files directly (package is located in src/beamlib) or install it using pip (from this folder):
+
+```shell
+pip install .
+```
 
