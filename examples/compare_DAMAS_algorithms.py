@@ -12,7 +12,6 @@ import sys
 import numpy as np
 import matplotlib.pyplot as plt
 
-sys.path.append('./../')
 import beamlib
 
 if __name__ == '__main__':

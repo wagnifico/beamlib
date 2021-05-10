@@ -11,7 +11,6 @@ import sys
 
 import numpy as np
 
-sys.path.append('./../')
 import beamlib
 
 if __name__ == '__main__':
