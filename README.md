@@ -20,7 +20,7 @@ This is part of the POLA3 project.
 
 # Usage
 
-First you need to clone this repository in yout machine.
+First you need to clone this repository in your machine.
 
 You may either load the files directly (package is located in [src/beamlib](/src/beamlib)) or install it using pip (from this folder):
 
@@ -28,5 +28,4 @@ You may either load the files directly (package is located in [src/beamlib](/src
 pip install .
 ```
 
-Scripts available in [examples](/examples) folder have some examples with the generation of synthetic signals, calculation of conventional beaforming maps and application of a deconvolution algorithm.
-
+Examples on how to use the package are available in the [examples](/examples) folder, with codes with the generation of synthetic signals, calculation of conventional beaforming maps and application of a deconvolution algorithm.
