@@ -67,7 +67,7 @@ def plot_grid(x, y, Z, ax=None, cmap='hot_r', rasterized=False):
         fig, ax = plt.subplots(
             figsize=FIGURE_SIZE,constrained_layout=True)
     else:
-        fig = plt.gcf
+        fig = plt.gcf()
         
     ax.set_aspect(Lx/Ly)
     
